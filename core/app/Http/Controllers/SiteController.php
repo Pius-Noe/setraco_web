@@ -3,14 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Constants\Status;
-use App\Models\AdminNotification;
+use App\Models\ContactMessage;
 use App\Models\Frontend;
 use App\Models\Language;
 use App\Models\Page;
 use App\Models\Subscriber;
-use App\Models\SupportMessage;
-use App\Models\SupportTicket;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Validator;
@@ -50,47 +47,28 @@ class SiteController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required',
+            'email' => 'required|email',
             'subject' => 'required|string|max:255',
             'message' => 'required',
         ]);
 
         if (!verifyCaptcha()) {
-            $notify[] = ['error', 'Invalid captcha provided'];
+            $notify[] = ['error', 'Captcha invalide.'];
             return back()->withNotify($notify);
         }
 
         $request->session()->regenerateToken();
 
-        $random = getNumber();
+        ContactMessage::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $request->subject,
+            'message' => $request->message,
+        ]);
 
-        $ticket = new SupportTicket();
-        $ticket->user_id = auth()->id() ?? 0;
-        $ticket->name = $request->name;
-        $ticket->email = $request->email;
-        $ticket->priority = 2;
+        $notify[] = ['success', 'Votre message a bien été envoyé. Nous vous répondrons rapidement.'];
 
-
-        $ticket->ticket = $random;
-        $ticket->subject = $request->subject;
-        $ticket->last_reply = Carbon::now();
-        $ticket->status = Status::TICKET_OPEN;
-        $ticket->save();
-
-        $adminNotification = new AdminNotification();
-        $adminNotification->user_id = auth()->user() ? auth()->user()->id : 0;
-        $adminNotification->title = 'A new support ticket has opened ';
-        $adminNotification->click_url = urlPath('admin.ticket.view', $ticket->id);
-        $adminNotification->save();
-
-        $message = new SupportMessage();
-        $message->support_ticket_id = $ticket->id;
-        $message->message = $request->message;
-        $message->save();
-
-        $notify[] = ['success', 'Ticket created successfully!'];
-
-        return to_route('ticket.view', [$ticket->ticket])->withNotify($notify);
+        return back()->withNotify($notify);
     }
 
     public function blog()
