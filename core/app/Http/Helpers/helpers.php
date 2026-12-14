@@ -16,9 +16,9 @@ use Illuminate\Support\Str;
 
 function systemDetails()
 {
-    $system['name']          = 'matrixlab';
-    $system['version']       = '2.0';
-    $system['build_version'] = '4.3.4';
+    $system['name']          = 'setraco';
+    $system['version']       = '1.0';
+    $system['build_version'] = '1.0.0';
     return $system;
 }
 
@@ -164,15 +164,8 @@ function osBrowser()
 
 function getTemplates()
 {
-    $param['purchasecode'] = env("PURCHASECODE");
-    $param['website'] = @$_SERVER['HTTP_HOST'] . @$_SERVER['REQUEST_URI'] . ' - ' . env("APP_URL");
-    $url = 'https://license.viserlab.com/updates/templates/' . systemDetails()['name'];
-    $response = CurlRequest::curlPostContent($url, $param);
-    if ($response) {
-        return $response;
-    } else {
-        return null;
-    }
+    // Remote ViserLab template marketplace disabled (SETRACO Phase 1).
+    return null;
 }
 
 

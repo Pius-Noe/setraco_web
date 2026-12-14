@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7cc5d4320e56ba17720963a07a621885",
+    "content-hash": "c389c656feecbf6491c15e9981ca0e0b",
     "packages": [
         {
             "name": "authorizenet/authorizenet",
@@ -1384,50 +1384,6 @@
                 }
             ],
             "time": "2022-10-25T13:35:54+00:00"
-        },
-        {
-            "name": "laramin/utility",
-            "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/kbzaman76/utility.git",
-                "reference": "92262547885587e874279a07309b73cfc11ee15b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/kbzaman76/utility/zipball/92262547885587e874279a07309b73cfc11ee15b",
-                "reference": "92262547885587e874279a07309b73cfc11ee15b",
-                "shasum": ""
-            },
-            "default-branch": true,
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Laramin\\Utility\\UtilityServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Laramin\\Utility\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "laramin"
-                }
-            ],
-            "description": "Utility services for application.",
-            "support": {
-                "issues": "https://github.com/kbzaman76/utility/issues",
-                "source": "https://github.com/kbzaman76/utility/tree/main"
-            },
-            "time": "2022-07-25T13:47:49+00:00"
         },
         {
             "name": "laravel/framework",
@@ -9747,7 +9703,6 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "laramin/utility": 20,
         "textmagic/sdk": 20
     },
     "prefer-stable": true,
@@ -9755,6 +9710,6 @@
     "platform": {
         "php": "^8.0.2"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
 }
