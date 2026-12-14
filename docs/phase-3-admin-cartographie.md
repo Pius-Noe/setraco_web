@@ -3,6 +3,9 @@
 **Source :** `core/resources/views/admin/partials/sidenav.blade.php` + `sections.json`  
 **Objectif :** distinguer outils de contenu vitrine vs fonctions MLM / membre.
 
+**J9 (appliqué) :** accès admin local prêt ; menus MLM de la section B + clés C masqués dans le sidenav ; édition Banner / Footer / Contact / Blog vérifiée.  
+**J10 (vérifié) :** contenu sauvé en admin visible sur Accueil / Contact après rechargement (titre Contact public encore figé dans le template).
+
 ## A. Contenu vitrine — garder (priorité édition)
 
 | Menu | Route / clé | Usage SETRACO |
