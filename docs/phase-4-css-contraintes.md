@@ -2,7 +2,7 @@
 
 **Références :** cahier §8.1–8.2, notes J11, thème `assets/templates/basic/css/`  
 **Date :** 14 déc. 2026 · branche `web-setraco-dev`  
-**État runtime :** `base_color=1e90ff`, template `basic`
+**État runtime :** `base_color=0b3a5b` (CTA primaire), accent `#1E90FF` via `custom.css`, template `basic`
 
 ## Grille de validation
 
@@ -11,8 +11,8 @@
 | Pas Inter / Roboto / Arial par défaut | Typo expressive | `main.css` charge **Monda** 400/700 (+ `sans-serif`) | **OK** |
 | Palette en variables CSS | Tokens marque | Pas de `:root` SETRACO ; couleurs via `color.php?color=` + hex en dur dans `main.css` | **ÉCART** → tokens ajoutés dans `custom.css` |
 | Éviter violet générique IA | Marque | Dominant bleu / teal / orange thème ; pas de violet IA | **OK** |
-| Primaire institutionnel | `#0B3A5B` | Présent dans dégradés header (`#124656` / `#063a4a`) ; **pas** comme `base_color` | **Partiel** |
-| Accent | `#1E90FF` / bleu logo | `base_color` admin = `1e90ff` (aligné cahier « accent ») | **OK** (transitoire) |
+| Primaire institutionnel | `#0B3A5B` | `base_color` + CTA / overlay ; tokens `--setraco-primary` | **OK** (appliqué) |
+| Accent | `#1E90FF` / bleu logo | Conservé sur `.text-theme` (hero) | **OK** |
 | Contraste texte courant ≥ 4,5:1 | WCAG 1.4.3 | `#1E90FF` / `#3399CC` sur blanc ≈ **3,2:1** — insuffisant pour petit texte | **ÉCART** |
 | Lien lisible sur fond clair | `#176B91` | Contraste ≈ **5,9:1** | **OK** (à appliquer) |
 | Texte principal | `#203746` | Contraste ≈ **12,4:1** ; corps actuel plutôt `#282828` / `#555` | **Partiel** |
@@ -37,13 +37,12 @@
 
 ## Décisions techniques retenues
 
-1. Garder `base_color=1e90ff` comme **accent** tant que la charte officielle n’est pas fournie.
-2. Introduire des **variables CSS SETRACO** dans `custom.css` (sans refonte visuelle complète).
-3. Ne pas utiliser l’accent `#1E90FF` / bleu logo pour du petit texte sur blanc.
-4. Image hero réelle + hébergement local de Monda = tâches Phase 4 design / contenu, pas bloquantes pour cette validation technique.
+1. `base_color=0b3a5b` pour les CTA thème (`color.php`) ; accent `#1E90FF` forcé sur `.text-theme`.
+2. Variables CSS SETRACO dans `custom.css`.
+3. Ne pas utiliser l’accent `#1E90FF` / bleu logo pour du petit texte sur blanc (liens → `#176B91`).
+4. Image hero réelle + hébergement local de Monda = tâches Phase 4 restantes.
 
-## Suite Phase 4 (hors validation)
+## Suite Phase 4
 
-- Brancher progressivement `main.css` / composants sur les variables.
 - Remplacer le placeholder banner 1200×798.
-- Option : basculer CTA principal vers `#0B3A5B` après go Pius / charte officielle.
+- Option : Monda en fichiers locaux (hors Google Fonts).

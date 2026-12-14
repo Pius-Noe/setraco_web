@@ -76,7 +76,7 @@ return new class extends Migration
             'cur_text' => 'USD',
             'cur_sym' => '$',
             'email_from' => 'hello@setraco.local',
-            'base_color' => '1e90ff',
+            'base_color' => '0b3a5b',
             'mail_config' => json_encode(['name' => 'php']),
             'sms_config' => json_encode(new stdClass()),
             'global_shortcodes' => json_encode(new stdClass()),

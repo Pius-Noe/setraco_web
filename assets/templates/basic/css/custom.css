@@ -1,4 +1,4 @@
-/* Phase 4 — tokens SETRACO (cahier §8 + J11) ; base_color admin reste l’accent dynamique */
+/* Phase 4 — tokens SETRACO (cahier §8 + J11) */
 :root {
   --setraco-primary: #0B3A5B;
   --setraco-accent: #1E90FF;
@@ -11,6 +11,54 @@
   --setraco-text: #203746;
   --setraco-border: #D7E2E8;
   --setraco-font: "Monda", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*
+ * base_color admin = 0b3a5b (CTA / boutons thème via color.php).
+ * Accent vif conservé pour titres hero (.text-theme) et liens lisibles.
+ */
+.text-theme {
+  color: var(--setraco-accent) !important;
+}
+
+.custom-button.theme,
+.theme-button,
+.btn--base,
+.bg--base,
+.contact-form-group button {
+  background: var(--setraco-primary) !important;
+  border-color: var(--setraco-primary) !important;
+  color: #ffffff !important;
+}
+
+.custom-button.theme:hover,
+.btn--base:hover,
+.contact-form-group button:hover {
+  background: #082c45 !important;
+  border-color: #082c45 !important;
+  color: #ffffff !important;
+}
+
+.custom-button.cl-light {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+}
+
+.custom-button.cl-light:hover,
+.custom-button.hover-cl-light:hover {
+  background: var(--setraco-primary) !important;
+  border-color: var(--setraco-primary) !important;
+  color: #ffffff !important;
+}
+
+.contact__item .contact__body a,
+.footer-bottom p a,
+.post-item:hover .post-content .blog-header .title a {
+  color: var(--setraco-link) !important;
+}
+
+.primary-overlay::before {
+  background: -webkit-linear-gradient(-90deg, #0B3A5B 0%, #082c45 45%, #061f30 100%) !important;
 }
 
 /* Copy Animation */
