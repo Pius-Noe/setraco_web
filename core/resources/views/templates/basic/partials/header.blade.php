@@ -24,18 +24,6 @@
                 <li>
                     <a href="{{ route('contact') }}">@lang('Nous Contacter')</a>
                 </li>
-                @guest
-                    <li class="d-md-none">
-                        <a href="{{ route('user.login') }}" class="custom-button theme py-0 m-1">@lang('Sign In')</a>
-                    </li>
-                @endguest
-
-                @auth
-                    <li class="d-md-none">
-                        <a href="{{ route('user.home') }}" class="custom-button theme py-0 m-1">@lang('Dashboard')</a>
-                    </li>
-                @endauth
-
             </ul>
             <div class="right-area ms-lg-0 ms-auto">
                 
@@ -47,17 +35,6 @@
                         @endforeach
                     </select>
                 @endif
-
-                @guest
-                    <a href="{{ route('user.login') }}" class="custom-button theme hover-cl-light d-none d-md-flex">
-                        @lang('Sign In')
-                    </a>
-                @endguest
-
-                @auth
-                    <a href="{{ route('user.home') }}"
-                        class="custom-button theme hover-cl-light d-none d-md-flex">@lang('Dashboard')</a>
-                @endauth
 
             </div>
             <div class="header-bar ms-2 ms-md-4">
