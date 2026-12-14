@@ -1,2 +1,29 @@
-# Notes locales Phase 1 (ne pas partager / ne pas pusher)
-NOTES_PHASE1.md
+# Laravel environment and secrets
+/core/.env
+/core/.env.*
+!/core/.env.example
+
+# PHP dependencies
+/core/vendor/
+
+# Frontend dependencies and generated assets
+/core/node_modules/
+/core/public/build/
+/core/public/hot
+
+# Laravel runtime files
+/core/bootstrap/cache/*.php
+/core/storage/*.key
+/core/storage/app/*
+!/core/storage/app/.gitignore
+/core/storage/framework/cache/data/*
+/core/storage/framework/sessions/*
+/core/storage/framework/testing/*
+/core/storage/framework/views/*
+/core/storage/logs/*
+
+# Local tooling and operating system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
