@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Monda:wght@400;700&display=swap");
+@font-face {
+    font-family: "Monda";
+    src: url("../fonts/Monda-variable.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
 
 html {
     color: #222;
