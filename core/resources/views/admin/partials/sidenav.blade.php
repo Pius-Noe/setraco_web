@@ -15,109 +15,7 @@
                     </a>
                 </li>
 
-                <li class="sidebar-menu-item sidebar-dropdown">
-                    <a href="javascript:void(0)" class="{{ menuActive('admin.users*', 3) }}">
-                        <i class="menu-icon las la-users"></i>
-                        <span class="menu-title">@lang('Manage Users')</span>
-
-                        @if ($bannedUsersCount > 0 ||
-                            $emailUnverifiedUsersCount > 0 ||
-                            $mobileUnverifiedUsersCount > 0 ||
-                            $kycUnverifiedUsersCount > 0 ||
-                            $kycPendingUsersCount > 0)
-                            <span class="menu-badge pill bg--danger ms-auto">
-                                <i class="fa fa-exclamation"></i>
-                            </span>
-                        @endif
-                    </a>
-                    <div class="sidebar-submenu {{ menuActive('admin.users*', 2) }} ">
-                        <ul>
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.active') }} ">
-                                <a href="{{ route('admin.users.active') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Active Users')</span>
-                                </a>
-                            </li>
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.banned') }} ">
-                                <a href="{{ route('admin.users.banned') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Banned Users')</span>
-                                    @if ($bannedUsersCount)
-                                        <span class="menu-badge pill bg--danger ms-auto">{{ $bannedUsersCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item  {{ menuActive('admin.users.email.unverified') }}">
-                                <a href="{{ route('admin.users.email.unverified') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Email Unverified')</span>
-
-                                    @if ($emailUnverifiedUsersCount)
-                                        <span
-                                            class="menu-badge pill bg--danger ms-auto">{{ $emailUnverifiedUsersCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.mobile.unverified') }}">
-                                <a href="{{ route('admin.users.mobile.unverified') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Mobile Unverified')</span>
-                                    @if ($mobileUnverifiedUsersCount)
-                                        <span
-                                            class="menu-badge pill bg--danger ms-auto">{{ $mobileUnverifiedUsersCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.kyc.unverified') }}">
-                                <a href="{{ route('admin.users.kyc.unverified') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('KYC Unverified')</span>
-                                    @if ($kycUnverifiedUsersCount)
-                                        <span
-                                            class="menu-badge pill bg--danger ms-auto">{{ $kycUnverifiedUsersCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.kyc.pending') }}">
-                                <a href="{{ route('admin.users.kyc.pending') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('KYC Pending')</span>
-                                    @if ($kycPendingUsersCount)
-                                        <span
-                                            class="menu-badge pill bg--danger ms-auto">{{ $kycPendingUsersCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.with.balance') }}">
-                                <a href="{{ route('admin.users.with.balance') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('With Balance')</span>
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.all') }} ">
-                                <a href="{{ route('admin.users.all') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('All Users')</span>
-                                </a>
-                            </li>
-
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.users.notification.all') }}">
-                                <a href="{{ route('admin.users.notification.all') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Notification to All')</span>
-                                </a>
-                            </li>
-
-                        </ul>
-                    </div>
-                </li>
+                {{-- Phase 3 J9 : Manage Users (MLM) masqué --}}
 
              <!--    <li class="sidebar-menu-item  {{ menuActive('admin.plan.*') }}">
                     <a href="{{ route('admin.plan.index') }}" class="nav-link"
@@ -127,50 +25,7 @@
                     </a>
                 </li> -->
 
-                <li class="sidebar-menu-item sidebar-dropdown">
-                    <a href="javascript:void(0)" class="{{ menuActive('admin.pin*', 3) }}">
-                        <i class="menu-icon las la-key"></i>
-                        <span class="menu-title">@lang('Manage Pins')</span>
-                    </a>
-                    <div class="sidebar-submenu {{ menuActive('admin.pin*', 2) }} ">
-                        <ul>
-                            <li class="sidebar-menu-item {{ menuActive('admin.pin.index') }} ">
-                                <a href="{{ route('admin.pin.index') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('All Pins')</span>
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.pin.user') }} ">
-                                <a href="{{ route('admin.pin.user') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('User Pins')</span>
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.pin.generate') }} ">
-                                <a href="{{ route('admin.pin.generate') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Admin Pins')</span>
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.pin.used') }} ">
-                                <a href="{{ route('admin.pin.used') }}" class="nav-link">
-                                    <i class="menu-icon las la-lock-open"></i>
-                                    <span class="menu-title">@lang('Used Pins')</span>
-                                </a>
-                            </li>
-
-                            <li class="sidebar-menu-item {{ menuActive('admin.pin.unused') }} ">
-                                <a href="{{ route('admin.pin.unused') }}" class="nav-link">
-                                    <i class="menu-icon las la-lock"></i>
-                                    <span class="menu-title">@lang('Unused Pins')</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
+                {{-- Phase 3 J9 : Manage Pins (MLM) masqué --}}
 <!-- 
                 <li class="sidebar-menu-item sidebar-dropdown">
                     <a href="javascript:void(0)" class="{{ menuActive('admin.gateway*', 3) }}">
@@ -320,49 +175,7 @@
                     </div>
                 </li> -->
 
-                <li class="sidebar-menu-item sidebar-dropdown">
-                    <a href="javascript:void(0)" class="{{ menuActive('admin.ticket*', 3) }}">
-                        <i class="menu-icon la la-ticket"></i>
-                        <span class="menu-title">@lang('Support Ticket') </span>
-                        @if (0 < $pendingTicketCount)
-                            <span class="menu-badge pill bg--danger ms-auto">
-                                <i class="fa fa-exclamation"></i>
-                            </span>
-                        @endif
-                    </a>
-                    <div class="sidebar-submenu {{ menuActive('admin.ticket*', 2) }} ">
-                        <ul>
-                            <li class="sidebar-menu-item {{ menuActive('admin.ticket.pending') }} ">
-                                <a href="{{ route('admin.ticket.pending') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Pending Ticket')</span>
-                                    @if ($pendingTicketCount)
-                                        <span
-                                            class="menu-badge pill bg--danger ms-auto">{{ $pendingTicketCount }}</span>
-                                    @endif
-                                </a>
-                            </li>
-                            <li class="sidebar-menu-item {{ menuActive('admin.ticket.closed') }} ">
-                                <a href="{{ route('admin.ticket.closed') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Closed Ticket')</span>
-                                </a>
-                            </li>
-                            <li class="sidebar-menu-item {{ menuActive('admin.ticket.answered') }} ">
-                                <a href="{{ route('admin.ticket.answered') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('Answered Ticket')</span>
-                                </a>
-                            </li>
-                            <li class="sidebar-menu-item {{ menuActive('admin.ticket.index') }} ">
-                                <a href="{{ route('admin.ticket.index') }}" class="nav-link">
-                                    <i class="menu-icon las la-dot-circle"></i>
-                                    <span class="menu-title">@lang('All Ticket')</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
+                {{-- Phase 3 J9 : Support Ticket MLM masqué (Contact vitrine → contact_messages) --}}
 
 <!-- 
                 <li class="sidebar-menu-item sidebar-dropdown">
@@ -416,13 +229,7 @@
                 </li> -->
 
 
-                <li class="sidebar-menu-item  {{ menuActive('admin.subscriber.*') }}">
-                    <a href="{{ route('admin.subscriber.index') }}" class="nav-link"
-                        data-default-url="{{ route('admin.subscriber.index') }}">
-                        <i class="menu-icon las la-thumbs-up"></i>
-                        <span class="menu-title">@lang('Subscribers') </span>
-                    </a>
-                </li>
+                {{-- Phase 3 J9 : Subscribers (newsletter MLM) masqué --}}
 
 
                 <li class="sidebar__menu-header">@lang('Settings')</li>
@@ -470,12 +277,7 @@
                     </a>
                 </li>
 
-                <li class="sidebar-menu-item {{ menuActive('admin.kyc.setting') }}">
-                    <a href="{{ route('admin.kyc.setting') }}" class="nav-link">
-                        <i class="menu-icon las la-user-check"></i>
-                        <span class="menu-title">@lang('KYC Setting')</span>
-                    </a>
-                </li>
+                {{-- Phase 3 J9 : KYC Setting (MLM) masqué --}}
 
 
                 <li class="sidebar-menu-item sidebar-dropdown">
@@ -538,9 +340,11 @@
                         <ul>
                             @php
                                 $lastSegment = collect(request()->segments())->last();
+                                // Phase 3 J9 : sections MLM hors menu
+                                $hiddenMlmSections = ['plan', 'subscribe', 'deposit_withdraw', 'kyc_info', 'auth', 'call', 'how_to_work'];
                             @endphp
                             @foreach (getPageSections(true) as $k => $secs)
-                                @if ($secs['builder'])
+                                @if ($secs['builder'] && !in_array($k, $hiddenMlmSections, true))
                                     <li class="sidebar-menu-item  @if ($lastSegment == $k) active @endif ">
                                         <a href="{{ route('admin.frontend.sections', $k) }}" class="nav-link">
                                             <i class="menu-icon las la-dot-circle"></i>
@@ -606,13 +410,7 @@
                     </a>
                 </li>
 
-                <li class="sidebar-menu-item  {{ menuActive('admin.request.report') }}">
-                    <a href="{{ route('admin.request.report') }}" class="nav-link"
-                        data-default-url="{{ route('admin.request.report') }}">
-                        <i class="menu-icon las la-bug"></i>
-                        <span class="menu-title">@lang('Report & Request') </span>
-                    </a>
-                </li>
+                {{-- Phase 3 J9 : Report & Request (ViserLab) masqué --}}
             </ul>
          <!--    <div class="text-center mb-3 text-uppercase">
                 <span class="text--primary">{{ __(systemDetails()['name']) }}</span>

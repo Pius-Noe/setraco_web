@@ -44,23 +44,44 @@ class AppServiceProvider extends ServiceProvider
         view()->share($viewShare);
 
 
+        // Phase 3 J9 : compteurs MLM optionnels (tables/colonnes absentes → 0)
         view()->composer('admin.partials.sidenav', function ($view) {
+            $safeCount = function (callable $cb) {
+                try {
+                    return (int) $cb();
+                } catch (\Throwable $e) {
+                    return 0;
+                }
+            };
             $view->with([
-                'bannedUsersCount'           => User::banned()->count(),
-                'emailUnverifiedUsersCount' => User::emailUnverified()->count(),
-                'mobileUnverifiedUsersCount'   => User::mobileUnverified()->count(),
-                'kycUnverifiedUsersCount'   => User::kycUnverified()->count(),
-                'kycPendingUsersCount'   => User::kycPending()->count(),
-                'pendingTicketCount'         => SupportTicket::whereIN('status', [Status::TICKET_OPEN, Status::TICKET_REPLY])->count(),
-                'pendingDepositsCount'    => Deposit::pending()->count(),
-                'pendingWithdrawCount'    => Withdrawal::pending()->count(),
+                'bannedUsersCount'           => $safeCount(fn () => User::banned()->count()),
+                'emailUnverifiedUsersCount'  => $safeCount(fn () => User::emailUnverified()->count()),
+                'mobileUnverifiedUsersCount' => $safeCount(fn () => User::mobileUnverified()->count()),
+                'kycUnverifiedUsersCount'    => $safeCount(fn () => User::kycUnverified()->count()),
+                'kycPendingUsersCount'       => $safeCount(fn () => User::kycPending()->count()),
+                'pendingTicketCount'         => $safeCount(fn () => SupportTicket::whereIn('status', [Status::TICKET_OPEN, Status::TICKET_REPLY])->count()),
+                'pendingDepositsCount'       => $safeCount(fn () => Deposit::pending()->count()),
+                'pendingWithdrawCount'       => $safeCount(fn () => Withdrawal::pending()->count()),
             ]);
         });
 
         view()->composer('admin.partials.topnav', function ($view) {
+            $safe = function (callable $cb, $fallback) {
+                try {
+                    return $cb();
+                } catch (\Throwable $e) {
+                    return $fallback;
+                }
+            };
             $view->with([
-                'adminNotifications' => AdminNotification::where('is_read', Status::NO)->with('user')->orderBy('id', 'desc')->take(10)->get(),
-                'adminNotificationCount' => AdminNotification::where('is_read', Status::NO)->count(),
+                'adminNotifications' => $safe(
+                    fn () => AdminNotification::where('is_read', Status::NO)->with('user')->orderBy('id', 'desc')->take(10)->get(),
+                    collect()
+                ),
+                'adminNotificationCount' => $safe(
+                    fn () => AdminNotification::where('is_read', Status::NO)->count(),
+                    0
+                ),
             ]);
         });
 
