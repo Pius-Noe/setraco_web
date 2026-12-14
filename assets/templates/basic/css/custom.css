@@ -1,7 +1,7 @@
 /* Phase 4 — tokens SETRACO (cahier §8 + J11) */
 :root {
   --setraco-primary: #0B3A5B;
-  --setraco-accent: #1E90FF;
+  --setraco-accent: #3399CC;
   --setraco-logo-blue: #3399CC;
   --setraco-logo-green: #69B754;
   --setraco-green-text: #467A35;
@@ -15,10 +15,33 @@
 
 /*
  * base_color admin = 0b3a5b (CTA / boutons thème via color.php).
- * Accent vif conservé pour titres hero (.text-theme) et liens lisibles.
+ * Le titre du hero utilise l’accent du logo; le base_color admin reste la couleur principale.
  */
-.text-theme {
+.banner-content .title .text-theme {
   color: var(--setraco-accent) !important;
+}
+
+body {
+  color: var(--setraco-text);
+  background-color: var(--setraco-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--setraco-primary);
+}
+
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a {
+  color: inherit;
 }
 
 .custom-button.theme,
