@@ -59,12 +59,7 @@
                             </span>
                         </div>
 
-                        <div class="invest-now py-3">
-                            <button type="button" class="btn btn--base btn-lg confirmationBtn"
-                                data-question="@lang('Are you sure you want to subscribe this plan')"
-                                data-action="{{ route('user.plan.order',$plan->id)}}">@lang('Invest Now')
-                            </button>
-                        </div>
+                        {{-- Phase 2 J5 : commande plan retirée (évite RouteNotFoundException) --}}
                     </div>
                 </div>
             @endforeach
