@@ -32,7 +32,7 @@ return new class extends Migration
             });
         }
 
-        // Compte local de démo (Phase 3 J9) — à changer en prod
+        // Compte local de démo (Phase 3 J9) — mot de passe à changer via admin/password avant toute prod
         if (Schema::hasTable('admins') && DB::table('admins')->count() === 0) {
             DB::table('admins')->insert([
                 'name' => 'SETRACO Admin',

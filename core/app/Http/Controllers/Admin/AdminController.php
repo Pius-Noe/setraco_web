@@ -5,16 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\AdminNotification;
-use App\Models\Commission;
-use App\Models\Deposit;
-use App\Models\Pin;
-use App\Models\Plan;
-use App\Models\Transaction;
-use App\Models\User;
-use App\Models\UserLogin;
-use App\Models\Withdrawal;
+use App\Models\ContactMessage;
+use App\Models\Frontend;
+use App\Models\Page;
 use App\Rules\FileTypeValidate;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -25,135 +19,14 @@ class AdminController extends Controller
     {
         $pageTitle = 'Dashboard';
 
-        // Phase 3 J9 : stats MLM optionnelles (schéma site vitrine incomplet → valeurs neutres)
-        $safe = function (callable $cb, $fallback = 0) {
-            try {
-                return $cb();
-            } catch (\Throwable $e) {
-                return $fallback;
-            }
-        };
+        // Phase 3 J10 : tableau de bord vitrine (plus de widgets MLM)
+        $widget = [
+            'contact_messages' => ContactMessage::count(),
+            'activities' => Frontend::where('data_keys', 'blog.element')->count(),
+            'pages' => Page::where('tempname', activeTemplate())->count(),
+        ];
 
-        // User Info
-        $widget['total_users']             = $safe(fn () => User::count());
-        $widget['verified_users']          = $safe(fn () => User::active()->count());
-        $widget['email_unverified_users']  = $safe(fn () => User::emailUnverified()->count());
-        $widget['mobile_unverified_users'] = $safe(fn () => User::mobileUnverified()->count());
-
-        // Matrix Info
-        $widget['total_pins'] = $safe(fn () => Pin::count());
-        $widget['total_plans'] = $safe(fn () => Plan::count());
-        $widget['total_commissions'] = $safe(fn () => Commission::sum('amount'));
-        $widget['total_used_pins'] = $safe(fn () => Pin::where('status', 1)->count());
-
-        // user Browsing, Country, Operating Log
-        $userLoginData = $safe(
-            fn () => UserLogin::where('created_at', '>=', Carbon::now()->subDay(30))->get(['browser', 'os', 'country']),
-            collect()
-        );
-
-        $chart['user_browser_counter'] = $userLoginData->groupBy('browser')->map(function ($item, $key) {
-            return collect($item)->count();
-        });
-        $chart['user_os_counter'] = $userLoginData->groupBy('os')->map(function ($item, $key) {
-            return collect($item)->count();
-        });
-        $chart['user_country_counter'] = $userLoginData->groupBy('country')->map(function ($item, $key) {
-            return collect($item)->count();
-        })->sort()->reverse()->take(5);
-
-
-        $deposit['total_deposit_amount']        = $safe(fn () => Deposit::successful()->sum('amount'));
-        $deposit['total_deposit_pending']       = $safe(fn () => Deposit::pending()->count());
-        $deposit['total_deposit_rejected']      = $safe(fn () => Deposit::rejected()->count());
-        $deposit['total_deposit_charge']        = $safe(fn () => Deposit::successful()->sum('charge'));
-
-        $withdrawals['total_withdraw_amount']   = $safe(fn () => Withdrawal::approved()->sum('amount'));
-        $withdrawals['total_withdraw_pending']  = $safe(fn () => Withdrawal::pending()->count());
-        $withdrawals['total_withdraw_rejected'] = $safe(fn () => Withdrawal::rejected()->count());
-        $withdrawals['total_withdraw_charge']   = $safe(fn () => Withdrawal::approved()->sum('charge'));
-
-
-        $trxReport['date'] = collect([]);
-        $plusTrx = $safe(
-            fn () => Transaction::where('trx_type','+')->where('created_at', '>=', Carbon::now()->subDays(30))
-                                       ->selectRaw("SUM(amount) as amount, DATE_FORMAT(created_at,'%Y-%m-%d') as date")
-                                       ->orderBy('created_at')
-                                       ->groupBy('date')
-                                       ->get(),
-            collect()
-        );
-
-        $plusTrx->map(function ($trxData) use ($trxReport) {
-            $trxReport['date']->push($trxData->date);
-        });
-
-        $minusTrx = $safe(
-            fn () => Transaction::where('trx_type','-')->where('created_at', '>=', Carbon::now()->subDays(30))
-                                       ->selectRaw("SUM(amount) as amount, DATE_FORMAT(created_at,'%Y-%m-%d') as date")
-                                       ->orderBy('created_at')
-                                       ->groupBy('date')
-                                       ->get(),
-            collect()
-        );
-
-        $minusTrx->map(function ($trxData) use ($trxReport) {
-            $trxReport['date']->push($trxData->date);
-        });
-
-        $trxReport['date'] = dateSorting($trxReport['date']->unique()->toArray());
-
-
-        // Monthly Deposit & Withdraw Report Graph
-        $report['months'] = collect([]);
-        $report['deposit_month_amount'] = collect([]);
-        $report['withdraw_month_amount'] = collect([]);
-
-        $depositsMonth = $safe(
-            fn () => Deposit::where('created_at', '>=', Carbon::now()->subYear())
-            ->where('status', Status::PAYMENT_SUCCESS)
-            ->selectRaw("SUM( CASE WHEN status = ".Status::PAYMENT_SUCCESS." THEN amount END) as depositAmount")
-            ->selectRaw("DATE_FORMAT(created_at,'%M-%Y') as months")
-            ->orderBy('created_at')
-            ->groupBy('months')->get(),
-            collect()
-        );
-
-        $depositsMonth->map(function ($depositData) use ($report) {
-            $report['months']->push($depositData->months);
-            $report['deposit_month_amount']->push(getAmount($depositData->depositAmount));
-        });
-        $withdrawalMonth = $safe(
-            fn () => Withdrawal::where('created_at', '>=', Carbon::now()->subYear())->where('status', Status::PAYMENT_SUCCESS)
-            ->selectRaw("SUM( CASE WHEN status = ".Status::PAYMENT_SUCCESS." THEN amount END) as withdrawAmount")
-            ->selectRaw("DATE_FORMAT(created_at,'%M-%Y') as months")
-            ->orderBy('created_at')
-            ->groupBy('months')->get(),
-            collect()
-        );
-        $withdrawalMonth->map(function ($withdrawData) use ($report){
-            if (!in_array($withdrawData->months,$report['months']->toArray())) {
-                $report['months']->push($withdrawData->months);
-            }
-            $report['withdraw_month_amount']->push(getAmount($withdrawData->withdrawAmount));
-        });
-
-        $months = $report['months'];
-
-        for($i = 0; $i < $months->count(); ++$i) {
-            $monthVal      = Carbon::parse($months[$i]);
-            if(isset($months[$i+1])){
-                $monthValNext = Carbon::parse($months[$i+1]);
-                if($monthValNext < $monthVal){
-                    $temp = $months[$i];
-                    $months[$i]   = Carbon::parse($months[$i+1])->format('F-Y');
-                    $months[$i+1] = Carbon::parse($temp)->format('F-Y');
-                }else{
-                    $months[$i]   = Carbon::parse($months[$i])->format('F-Y');
-                }
-            }
-        }
-        return view('admin.dashboard', compact('pageTitle', 'widget', 'chart','deposit','withdrawals','report','depositsMonth','withdrawalMonth','months','trxReport','plusTrx','minusTrx'));
+        return view('admin.dashboard', compact('pageTitle', 'widget'));
     }
 
 

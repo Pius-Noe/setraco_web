@@ -15,6 +15,14 @@
                     </a>
                 </li>
 
+                <li class="sidebar-menu-item {{ menuActive('admin.contact.messages*') }}">
+                    <a href="{{ route('admin.contact.messages.index') }}" class="nav-link"
+                        data-default-url="{{ route('admin.contact.messages.index') }}">
+                        <i class="menu-icon las la-envelope"></i>
+                        <span class="menu-title">@lang('Contact Messages')</span>
+                    </a>
+                </li>
+
                 {{-- Phase 3 J9 : Manage Users (MLM) masqué --}}
 
              <!--    <li class="sidebar-menu-item  {{ menuActive('admin.plan.*') }}">

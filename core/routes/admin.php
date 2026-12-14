@@ -24,7 +24,7 @@ Route::namespace('Auth')->group(function () {
     });
 });
 
-Route::middleware('admin')->group(function () {
+    Route::middleware('admin')->group(function () {
     Route::controller('AdminController')->group(function () {
         Route::get('dashboard', 'dashboard')->name('dashboard');
         Route::get('profile', 'profile')->name('profile');
@@ -42,6 +42,13 @@ Route::middleware('admin')->group(function () {
         Route::post('request-report', 'reportSubmit');
 
         Route::get('download-attachments/{file_hash}', 'downloadAttachment')->name('download.attachment');
+    });
+
+    // Phase 3 J10 : messages du formulaire Contact vitrine
+    Route::controller('ContactMessageController')->prefix('contact-messages')->name('contact.messages.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('{id}', 'show')->name('show');
+        Route::post('delete/{id}', 'destroy')->name('destroy');
     });
 
     // Users Manager

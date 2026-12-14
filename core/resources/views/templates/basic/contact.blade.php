@@ -12,7 +12,7 @@
         <div class="container">
             <div class="section-header">
                 <p class="subtitle">SETRACO</p>
-                <h2 class="title">Nous Contacter</h2>
+                <h2 class="title">{{ __(data_get($content, 'data_values.title') ?: 'Nous Contacter') }}</h2>
                 <p>Une question ou une demande d’information ? Écrivez-nous à l’aide du formulaire.</p>
             </div>
             <div class="row g-4 justify-content-center mb-5">
