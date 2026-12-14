@@ -1,3 +1,18 @@
+/* Phase 4 — tokens SETRACO (cahier §8 + J11) ; base_color admin reste l’accent dynamique */
+:root {
+  --setraco-primary: #0B3A5B;
+  --setraco-accent: #1E90FF;
+  --setraco-logo-blue: #3399CC;
+  --setraco-logo-green: #69B754;
+  --setraco-green-text: #467A35;
+  --setraco-link: #176B91;
+  --setraco-bg: #FFFFFF;
+  --setraco-bg-muted: #F4F8FA;
+  --setraco-text: #203746;
+  --setraco-border: #D7E2E8;
+  --setraco-font: "Monda", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 /* Copy Animation */
 .base-color{
   color: hsl(var(--main)) !important;
