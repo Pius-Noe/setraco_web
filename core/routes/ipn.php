@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
+// Phase 2 J4 — callbacks de paiement désactivés avec les dépôts MLM.
+// Aucun flux de paiement public ne doit pouvoir mettre à jour les dépôts.
+/*
 Route::post('paypal', 'Paypal\ProcessController@ipn')->name('Paypal');
 Route::get('paypal-sdk', 'PaypalSdk\ProcessController@ipn')->name('PaypalSdk');
 Route::post('perfect-money', 'PerfectMoney\ProcessController@ipn')->name('PerfectMoney');
@@ -26,3 +27,4 @@ Route::post('cashmaal', 'Cashmaal\ProcessController@ipn')->name('Cashmaal');
 Route::post('mercado-pago', 'MercadoPago\ProcessController@ipn')->name('MercadoPago');
 Route::post('authorize', 'Authorize\ProcessController@ipn')->name('Authorize');
 Route::get('nmi', 'NMI\ProcessController@ipn')->name('NMI');
+*/
