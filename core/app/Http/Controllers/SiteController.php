@@ -41,7 +41,7 @@ class SiteController extends Controller
 
     public function contact()
     {
-        $pageTitle = "Contact Us";
+        $pageTitle = 'Nous Contacter';
         return view($this->activeTemplate . 'contact', compact('pageTitle'));
     }
 
@@ -95,7 +95,7 @@ class SiteController extends Controller
 
     public function blog()
     {
-        $pageTitle = "Blog";
+        $pageTitle = 'Nos Activités';
         $blogs = Frontend::where('data_keys', 'blog.element')->orderBy('id', 'desc')->paginate(getPaginate());
         return view($this->activeTemplate . 'blog', compact('pageTitle', 'blogs'));
     }

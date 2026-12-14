@@ -1,7 +1,17 @@
 @extends($activeTemplate.'layouts.frontend')
 @section('content')
 @php
-$content = getContent('banner.content', true);
+    $content = getContent('banner.content', true);
+    $primaryButtonText = trim((string) data_get($content, 'data_values.first_button_text', ''));
+    $primaryButtonUrl = trim((string) data_get($content, 'data_values.first_button_url', ''));
+    $primaryButtonPath = parse_url($primaryButtonUrl, PHP_URL_PATH) ?: $primaryButtonUrl;
+    $isMemberButton = preg_match('#^/?user(/|$)#i', $primaryButtonPath)
+        || in_array(strtolower($primaryButtonText), ['connexion', 'sign in', 'dashboard'], true);
+
+    if ($isMemberButton || $primaryButtonText === '' || $primaryButtonUrl === '') {
+        $primaryButtonText = 'Découvrir nos activités';
+        $primaryButtonUrl = route('blog');
+    }
 @endphp
 <section class="banner-section oh bg_img primary-overlay" data-background="{{ getImage('assets/images/frontend/banner/'. @$content->data_values->background_image, '1200x798')}}">
     <div class="banner-thumb d-none d-lg-block">
@@ -19,10 +29,10 @@ $content = getContent('banner.content', true);
         <div class="banner-content">
             <h1 class="title">{{__(@$content->data_values->first_heading)}}<span class="d-block text-theme">{{__(@$content->data_values->second_heading)}}</span></h1>
             <h3 class="subtitle">{{__(@$content->data_values->sub_heading)}}</h3>
-            <p>{{__(@$content->data_values->description)}}</p>
+            <p>{{ __('Découvrez les activités et réalisations de SETRACO, puis contactez-nous pour toute demande d’information.') }}</p>
             <div class="button-area">
-                <a href="{{url(@$content->data_values->first_button_url)}}" class="custom-button cl-light">{{__(@$content->data_values->first_button_text)}}</a>
-                <a href="{{url(@$content->data_values->second_button_url)}}" class="custom-button theme hover-cl-light">{{__(@$content->data_values->second_button_text)}}</a>
+                <a href="{{ $primaryButtonUrl }}" class="custom-button cl-light">{{ __($primaryButtonText) }}</a>
+                <a href="{{ route('contact') }}" class="custom-button theme hover-cl-light">{{ __('Nous contacter') }}</a>
             </div>
         </div>
     </div>

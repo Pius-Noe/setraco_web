@@ -2,9 +2,19 @@
 @section('content')
     @php
         $content = getContent('contact_us.content', true);
+        $phone = trim((string) data_get($content, 'data_values.contact_number', ''));
+        $phoneHref = preg_replace('/[^0-9+]/', '', $phone);
+        $email = trim((string) data_get($content, 'data_values.email_address', ''));
+        $emailIsUsable = filter_var($email, FILTER_VALIDATE_EMAIL) && !str_ends_with(strtolower($email), '.local');
+        $address = trim((string) (data_get($content, 'data_values.contact_address') ?: data_get($content, 'data_values.address', '')));
     @endphp
     <div class="contact-section padding-top padding-bottom">
         <div class="container">
+            <div class="section-header">
+                <p class="subtitle">SETRACO</p>
+                <h2 class="title">Nous Contacter</h2>
+                <p>Une question ou une demande d’information ? Écrivez-nous à l’aide du formulaire.</p>
+            </div>
             <div class="row g-4 justify-content-center mb-5">
                 <div class="col-xl-4 col-md-6">
                     <div class="contact__item">
@@ -12,11 +22,14 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">@lang('Télephone')</h5>
+                            <h5 class="contact__title">Téléphone</h5>
                             <ul class="contact__info">
                                 <li>
-                                    <a
-                                        href="Tel:{{ @$content->data_values->contact_number }}">{{ __(@$content->data_values->contact_number) }}</a>
+                                    @if ($phoneHref !== '')
+                                        <a href="tel:{{ $phoneHref }}">{{ $phone }}</a>
+                                    @else
+                                        <span class="contact__pending">Téléphone à confirmer</span>
+                                    @endif
                                 </li>
                             </ul>
                         </div>
@@ -28,11 +41,14 @@
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">@lang('Email')</h5>
+                            <h5 class="contact__title">E-mail</h5>
                             <ul class="contact__info">
                                 <li>
-                                    <a
-                                        href="mailto:{{ __(@$content->data_values->email_address) }}">{{ __(@$content->data_values->email_address) }}</a>
+                                    @if ($emailIsUsable)
+                                        <a href="mailto:{{ $email }}">{{ $email }}</a>
+                                    @else
+                                        <span class="contact__pending">Adresse e-mail à confirmer</span>
+                                    @endif
                                 </li>
                             </ul>
                         </div>
@@ -44,10 +60,14 @@
                             <i class="fas fa-map-marker"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">@lang('Address')</h5>
+                            <h5 class="contact__title">Adresse</h5>
                             <ul class="contact__info">
                                 <li>
-                                    <a href="javascript:void(0)">{{ __(@$content->data_values->contact_address) }}</a>
+                                    @if ($address !== '')
+                                        <span>{{ $address }}</span>
+                                    @else
+                                        <span class="contact__pending">Adresse à confirmer</span>
+                                    @endif
                                 </li>
                             </ul>
                         </div>
@@ -55,21 +75,21 @@
                 </div>
             </div>
             <div class="contact-wrapper">
-                <h3 class="title text-center cl-white mb-20 mb-lg-4">{{ __(@$content->data_values->title) }}</h3>
-                <form class="contact-form row mb--25 verify-gcaptcha" action="" method="POST">
+                <h3 class="title text-center cl-white mb-20 mb-lg-4">Envoyez-nous un message</h3>
+                <form class="contact-form row mb--25 verify-gcaptcha" action="{{ route('contact') }}" method="POST">
                     @csrf
                     <div class="col-md-6">
                         <div class="contact-form-group">
-                            <label>@lang('Name')</label>
-                            <input type="text" placeholder="@lang('Enter Name')" id="name"
+                            <label for="name">Nom</label>
+                            <input type="text" placeholder="Votre nom" id="name"
                                 value="@if (auth()->user()){{ auth()->user()->fullname }}@else{{ old('name') }}@endif"
                                 @if (auth()->user()) readonly @endif required name="name">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="contact-form-group">
-                            <label>@lang('Email')</label>
-                            <input type="email" placeholder="@lang('Enter Email')" id="email"
+                            <label for="email">E-mail</label>
+                            <input type="email" placeholder="Votre adresse e-mail" id="email"
                                 value="@if (auth()->user()) {{ auth()->user()->email }} @else {{ old('email') }} @endif"
                                 @if (auth()->user()) readonly @endif required name="email">
                         </div>
@@ -77,15 +97,15 @@
 
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <label>@lang('Subject')</label>
-                            <input type="text" placeholder="@lang('Enter Subject')" id="subject"
+                            <label for="subject">Sujet</label>
+                            <input type="text" placeholder="Objet de votre demande" id="subject"
                                 value="{{ old('subject') }}" required name="subject">
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <label>@lang('Message')</label>
-                            <textarea name="message" id="message" placeholder="@lang('Enter Message')" required="">{{ old('message') }}</textarea>
+                            <label for="message">Message</label>
+                            <textarea name="message" id="message" placeholder="Écrivez votre message" required="">{{ old('message') }}</textarea>
                         </div>
                     </div>
 
@@ -95,7 +115,7 @@
 
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <button type="submit" class="w-100">@lang('Send Message')</button>
+                            <button type="submit" class="w-100">Envoyer le message</button>
                         </div>
                     </div>
                 </form>
