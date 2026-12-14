@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Démarrer SETRACO",
+            "type": "process",
+            "command": "C:\\xampp\\php\\php.exe",
+            "args": [
+                "-S",
+                "127.0.0.1:8000",
+                "-t",
+                "${workspaceFolder}",
+                "${workspaceFolder}\\.vscode\\router.php"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "php",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".",
+                    "endsPattern": "Development Server \\(http://127\\.0\\.0\\.1:8000\\) started"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
