@@ -5,6 +5,7 @@
 
 # PHP dependencies
 /core/vendor/
+/core/composer.phar
 
 # Frontend dependencies and generated assets
 /core/node_modules/

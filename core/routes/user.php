@@ -53,23 +53,17 @@ Route::middleware('auth')->name('user.')->group(function () {
                 Route::post('twofactor/enable', 'create2fa')->name('twofactor.enable');
                 Route::post('twofactor/disable', 'disable2fa')->name('twofactor.disable');
 
-                //KYC
-                Route::get('kyc-form','kycForm')->name('kyc.form');
-                Route::get('kyc-data','kycData')->name('kyc.data');
-                Route::post('kyc-submit','kycSubmit')->name('kyc.submit');
-
-                //Balance Transfer
-                Route::get('/balance/transfer', 'balanceTransfer')->name('balance.transfer');
-                Route::post('/balance/transfer/receiver', 'balanceTransferUser')->name('balance.transfer.anotheruser');
-
-                // Phase 2 J4 — referral / commissions MLM coupés
+                // Phase 2 — KYC / balance / referral / deposit history / transactions MLM coupés
+                // Route::get('kyc-form','kycForm')->name('kyc.form');
+                // Route::get('kyc-data','kycData')->name('kyc.data');
+                // Route::post('kyc-submit','kycSubmit')->name('kyc.submit');
+                // Route::get('/balance/transfer', 'balanceTransfer')->name('balance.transfer');
+                // Route::post('/balance/transfer/receiver', 'balanceTransferUser')->name('balance.transfer.anotheruser');
                 // Route::get('/referral/users', 'referralLog')->name('referral.log');
                 // Route::get('/referral/commissions/plan', 'referralCommission')->name('referral.commissions');
                 // Route::get('/level/commissions/plan', 'levelCommission')->name('level.commissions');
-
-                // Phase 2 J4 — historique dépôt coupé
                 // Route::any('deposit/history', 'depositHistory')->name('deposit.history');
-                Route::get('transactions','transactions')->name('transactions');
+                // Route::get('transactions','transactions')->name('transactions');
 
                 Route::get('attachment-download/{fil_hash}','attachmentDownload')->name('attachment.download');
             });
