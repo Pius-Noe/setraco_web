@@ -17,8 +17,8 @@ Route::controller('TicketController')->prefix('ticket')->name('ticket.')->group(
     Route::get('download/{ticket}', 'ticketDownload')->name('download');
 });
 
-
-Route::get('/subscribe/plan', 'PlanController@plan')->name('plan');
+// Phase 2 J4 — plan MLM retiré de la vitrine
+// Route::get('/subscribe/plan', 'PlanController@plan')->name('plan');
 
 Route::controller('SiteController')->group(function () {
     Route::get('/contact', 'contact')->name('contact');

@@ -11,53 +11,10 @@
                     <a href="{{ route('user.home') }}">@lang('Dashboard')</a>
                 </li>
 
-                <li class="menu-item-has-children">
-                    <a href="javascript:void(0)">@lang('Deposit')</a>
-                    <ul class="submenu">
-                        <li>
-                            <a href="{{route('user.deposit.index')}}">@lang('Deposit Money')</a>
-                        </li>
-                        <li>
-                            <a href="{{route('user.deposit.history')}}">@lang('Deposit History')</a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="menu-item-has-children">
-                    <a href="javascript:void(0)">@lang('Withdraw')</a>
-                    <ul class="submenu">
-                        <li>
-                            <a href="{{route('user.withdraw')}}">@lang('Withdraw Money')</a>
-                        </li>
-                        <li>
-                            <a href="{{route('user.withdraw.history')}}">@lang('Withdraw History')</a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="{{ route('plan') }}">@lang('Plan')</a>
-                </li>
+                {{-- Phase 2 J4 : menus Deposit / Withdraw / Plan / Referrals retirés --}}
 
                 <li>
                     <a href="{{ route('user.transactions') }}">@lang('Transactions')</a>
-                </li>
-
-                <li class="menu-item-has-children">
-                    <a href="javascript:void(0)">@lang('Referrals')</a>
-                    <ul class="submenu">
-                        <li>
-                            <a href="{{route('user.referral.log')}}">@lang('Referred Users')</a>
-                        </li>
-
-                        <li>
-                            <a href="{{route('user.referral.commissions')}}">@lang('Referrals Commissions')</a>
-                        </li>
-
-                        <li>
-                            <a href="{{route('user.level.commissions')}}">@lang('Level Commissions')</a>
-                        </li>
-                    </ul>
                 </li>
 
                 <li class="menu-item-has-children">
@@ -72,14 +29,7 @@
                             </li>
                         @endif
 
-                        @if ($general->epin_status == 1)
-                            <li>
-                                <a href="{{ route('user.epin.recharge') }}">@lang('E-Pin Recharge')</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('user.recharge.log') }}">@lang('Recharge Log')</a>
-                            </li>
-                        @endif
+                        {{-- Phase 2 J4 : e-pin retiré --}}
 
                         <li>
                             <a href="{{route('user.change.password')}}">@lang('Change Password')</a>

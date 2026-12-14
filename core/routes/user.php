@@ -62,13 +62,13 @@ Route::middleware('auth')->name('user.')->group(function () {
                 Route::get('/balance/transfer', 'balanceTransfer')->name('balance.transfer');
                 Route::post('/balance/transfer/receiver', 'balanceTransferUser')->name('balance.transfer.anotheruser');
 
-                //Commissions
-                Route::get('/referral/users', 'referralLog')->name('referral.log');
-                Route::get('/referral/commissions/plan', 'referralCommission')->name('referral.commissions');
-                Route::get('/level/commissions/plan', 'levelCommission')->name('level.commissions');
+                // Phase 2 J4 — referral / commissions MLM coupés
+                // Route::get('/referral/users', 'referralLog')->name('referral.log');
+                // Route::get('/referral/commissions/plan', 'referralCommission')->name('referral.commissions');
+                // Route::get('/level/commissions/plan', 'levelCommission')->name('level.commissions');
 
-                //Report
-                Route::any('deposit/history', 'depositHistory')->name('deposit.history');
+                // Phase 2 J4 — historique dépôt coupé
+                // Route::any('deposit/history', 'depositHistory')->name('deposit.history');
                 Route::get('transactions','transactions')->name('transactions');
 
                 Route::get('attachment-download/{fil_hash}','attachmentDownload')->name('attachment.download');
@@ -82,38 +82,37 @@ Route::middleware('auth')->name('user.')->group(function () {
                 Route::post('change-password', 'submitPassword');
             });
 
-            //E-pin Recharge
-            Route::controller('EpinController')->group( function(){
-                Route::get('/e-pin/recharge', 'epin')->name('epin.recharge');
-                Route::get('/e-pin/recharge/log', 'epinRechargeLog')->name('recharge.log');
-                Route::post('/e-recharge', 'eRecharge')->name('erecharge');
-                Route::post('/pin/generate', 'pinGenerate')->name('pin.generate');
-            });
+            // Phase 2 J4 — e-pin MLM coupé
+            // Route::controller('EpinController')->group( function(){
+            //     Route::get('/e-pin/recharge', 'epin')->name('epin.recharge');
+            //     Route::get('/e-pin/recharge/log', 'epinRechargeLog')->name('recharge.log');
+            //     Route::post('/e-recharge', 'eRecharge')->name('erecharge');
+            //     Route::post('/pin/generate', 'pinGenerate')->name('pin.generate');
+            // });
 
-
-            // Withdraw
-            Route::controller('WithdrawController')->prefix('withdraw')->name('withdraw')->group(function(){
-                Route::middleware('kyc')->group(function(){
-                    Route::get('/', 'withdrawMoney');
-                    Route::post('/', 'withdrawStore')->name('.money');
-                    Route::get('preview', 'withdrawPreview')->name('.preview');
-                    Route::post('preview', 'withdrawSubmit')->name('.submit');
-                });
-                Route::get('history', 'withdrawLog')->name('.history');
-            });
+            // Phase 2 J4 — withdraw MLM coupé
+            // Route::controller('WithdrawController')->prefix('withdraw')->name('withdraw')->group(function(){
+            //     Route::middleware('kyc')->group(function(){
+            //         Route::get('/', 'withdrawMoney');
+            //         Route::post('/', 'withdrawStore')->name('.money');
+            //         Route::get('preview', 'withdrawPreview')->name('.preview');
+            //         Route::post('preview', 'withdrawSubmit')->name('.submit');
+            //     });
+            //     Route::get('history', 'withdrawLog')->name('.history');
+            // });
         });
 
-        // Payment
-        Route::middleware('registration.complete')->prefix('deposit')->name('deposit.')->controller('Gateway\PaymentController')->group(function(){
-            Route::any('/', 'deposit')->name('index');
-            Route::post('insert', 'depositInsert')->name('insert');
-            Route::get('confirm', 'depositConfirm')->name('confirm');
-            Route::get('manual', 'manualDepositConfirm')->name('manual.confirm');
-            Route::post('manual', 'manualDepositUpdate')->name('manual.update');
-        });
+        // Phase 2 J4 — deposit / payment MLM coupés
+        // Route::middleware('registration.complete')->prefix('deposit')->name('deposit.')->controller('Gateway\PaymentController')->group(function(){
+        //     Route::any('/', 'deposit')->name('index');
+        //     Route::post('insert', 'depositInsert')->name('insert');
+        //     Route::get('confirm', 'depositConfirm')->name('confirm');
+        //     Route::get('manual', 'manualDepositConfirm')->name('manual.confirm');
+        //     Route::post('manual', 'manualDepositUpdate')->name('manual.update');
+        // });
 
-        //PlanController
-        Route::post('/subscribe/plan/order/{id}', 'PlanController@planOrder')->name('plan.order');
+        // Phase 2 J4 — commande plan MLM coupée
+        // Route::post('/subscribe/plan/order/{id}', 'PlanController@planOrder')->name('plan.order');
 
     });
 });

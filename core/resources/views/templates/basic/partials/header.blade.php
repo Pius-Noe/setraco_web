@@ -15,9 +15,7 @@
                     <li><a href="{{ route('pages', [$data->slug]) }}">{{ __($data->name) }}</a></li>
                 @endforeach
 
-              <!--   <li>
-                    <a href="{{ route('plan') }}">@lang('Plan')</a>
-                </li> -->
+                {{-- Phase 2 J4 : lien Plan MLM retiré --}}
 
                 <li>
                     <a href="{{ route('blog') }}">@lang('Nos Activités')</a>
