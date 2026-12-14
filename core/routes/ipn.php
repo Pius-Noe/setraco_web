@@ -1,7 +1,7 @@
 <?php
 
-// Phase 2 J4 — callbacks de paiement désactivés avec les dépôts MLM.
-// Aucun flux de paiement public ne doit pouvoir mettre à jour les dépôts.
+// Phase 2 J5 — fichier non chargé (voir RouteServiceProvider).
+// Conservé pour référence ; callbacks commentés depuis J4.
 /*
 Route::post('paypal', 'Paypal\ProcessController@ipn')->name('Paypal');
 Route::get('paypal-sdk', 'PaypalSdk\ProcessController@ipn')->name('PaypalSdk');

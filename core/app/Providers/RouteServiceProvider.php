@@ -31,11 +31,8 @@ class RouteServiceProvider extends ServiceProvider
 
         $this->routes(function () {
             Route::namespace($this->namespace)->group(function () {
-                Route::middleware(['web', 'maintenance'])
-                    ->namespace('Gateway')
-                    ->prefix('ipn')
-                    ->name('ipn.')
-                    ->group(base_path('routes/ipn.php'));
+                // Phase 2 J5 — Gateway / IPN isolé : ne plus charger routes/ipn.php
+                // (callbacks déjà commentés en J4 ; dépôts user coupés en J4)
 
                 Route::middleware(['web'])
                     ->namespace('Admin')
