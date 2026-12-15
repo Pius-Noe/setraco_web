@@ -4,23 +4,24 @@
         {
             "label": "Démarrer SETRACO",
             "type": "process",
-            "command": "C:\\xampp\\php\\php.exe",
+            "command": "powershell.exe",
             "args": [
-                "-S",
-                "127.0.0.1:8000",
-                "-t",
-                "${workspaceFolder}",
-                "${workspaceFolder}\\.vscode\\router.php"
+                "-NoLogo",
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\.vscode\\start-setraco.ps1"
             ],
             "isBackground": true,
             "problemMatcher": {
-                "owner": "php",
+                "owner": "setraco-php-server",
                 "pattern": {
                     "regexp": "^$"
                 },
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": ".",
+                    "beginsPattern": "^.*PHP [0-9].* Development Server",
                     "endsPattern": "Development Server \\(http://127\\.0\\.0\\.1:8000\\) started"
                 }
             },
@@ -28,6 +29,9 @@
                 "reveal": "always",
                 "panel": "dedicated",
                 "focus": false
+            },
+            "runOptions": {
+                "instanceLimit": 1
             },
             "group": {
                 "kind": "build",
