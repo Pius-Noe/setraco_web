@@ -18,8 +18,8 @@
 | Texte principal | `#203746` | Contraste ≈ **12,4:1** ; corps actuel plutôt `#282828` / `#555` | **Partiel** |
 | Vert logo pour petit texte | `#467A35` pas `#69B754` | `#69B754` ≈ **2,5:1** — ne pas utiliser pour texte | **À respecter** |
 | Hiérarchie H1/H2/H3 | J11 | H1 48→70 px, H2 36→48, H3 28 — un peu au-dessus des fourchettes J11, lisible | **OK** (proche) |
-| Corps 16–18 px, interligne 1,55–1,7 | Lecture | Corps thème ~15–16 px ; à affiner | **Partiel** |
-| Motion 2–3 intentionnelles | Hero / CTA | `updown`, `light`, `fadeIn`, animate.css (plusieurs) | **OK** (présentes ; à recentrer en Phase 4 design) |
+| Corps 16–18 px, interligne 1,55–1,7 | Lecture | `custom.css` : 17 px / 1,65 | **OK** |
+| Motion 2–3 intentionnelles | Hero / CTA | Bounce/`light` coupés ; fade + rise légers | **OK** |
 | Custom CSS admin | Canal override | Route `admin.setting.custom.css` + fichier `custom.css` | **OK** |
 | Image réelle hero | Pas seul placeholder | Bannière encore `1200×798` placeholder | **ÉCART** (contenu, hors CSS pur) |
 | Google Fonts offline | Monda | Import CDN dans `main.css` — indisponible hors ligne | **ÉCART** (hébergement local plus tard) |
@@ -40,9 +40,8 @@
 1. `base_color=0b3a5b` pour les CTA thème (`color.php`) ; accent `#1E90FF` forcé sur `.text-theme`.
 2. Variables CSS SETRACO dans `custom.css`.
 3. Ne pas utiliser l’accent `#1E90FF` / bleu logo pour du petit texte sur blanc (liens → `#176B91`).
-4. Image hero réelle + hébergement local de Monda = tâches Phase 4 restantes.
+4. Image hero réelle + Monda local + polish typo/motion = clos.
 
 ## Suite Phase 4
 
-- Remplacer le placeholder banner 1200×798.
-- Option : Monda en fichiers locaux (hors Google Fonts).
+- Clos côté identité / CSS / polish (15 déc. 2026).

@@ -1,6 +1,7 @@
 /* Phase 4 — tokens SETRACO (cahier §8 + J11) */
 :root {
   --setraco-primary: #0B3A5B;
+  --setraco-primary-deep: #082c45;
   --setraco-accent: #3399CC;
   --setraco-logo-blue: #3399CC;
   --setraco-logo-green: #69B754;
@@ -9,8 +10,12 @@
   --setraco-bg: #FFFFFF;
   --setraco-bg-muted: #F4F8FA;
   --setraco-text: #203746;
+  --setraco-text-muted: #4A5D6A;
   --setraco-border: #D7E2E8;
   --setraco-font: "Monda", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --setraco-body-size: 17px;
+  --setraco-body-leading: 1.65;
+  --setraco-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /*
@@ -24,6 +29,31 @@
 body {
   color: var(--setraco-text);
   background-color: var(--setraco-bg);
+  font-family: var(--setraco-font);
+  font-size: var(--setraco-body-size);
+  line-height: var(--setraco-body-leading);
+}
+
+p,
+.post-item .post-content p,
+.section-header p,
+.banner-content p,
+.contact__item .contact__body,
+.footer-bottom p {
+  font-size: var(--setraco-body-size);
+  line-height: var(--setraco-body-leading);
+}
+
+.banner-content p {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 34rem;
+}
+
+@media (min-width: 768px) {
+  .banner-content {
+    font-size: var(--setraco-body-size);
+    line-height: var(--setraco-body-leading);
+  }
 }
 
 h1,
@@ -33,6 +63,7 @@ h4,
 h5,
 h6 {
   color: var(--setraco-primary);
+  font-family: var(--setraco-font);
 }
 
 h1 a,
@@ -42,6 +73,15 @@ h4 a,
 h5 a,
 h6 a {
   color: inherit;
+}
+
+h1 a:hover,
+h2 a:hover,
+h3 a:hover,
+h4 a:hover,
+h5 a:hover,
+h6 a:hover {
+  color: var(--setraco-link);
 }
 
 .custom-button.theme,
@@ -57,8 +97,8 @@ h6 a {
 .custom-button.theme:hover,
 .btn--base:hover,
 .contact-form-group button:hover {
-  background: #082c45 !important;
-  border-color: #082c45 !important;
+  background: var(--setraco-primary-deep) !important;
+  border-color: var(--setraco-primary-deep) !important;
   color: #ffffff !important;
 }
 
@@ -82,6 +122,98 @@ h6 a {
 
 .primary-overlay::before {
   background: -webkit-linear-gradient(-90deg, #0B3A5B 0%, #082c45 45%, #061f30 100%) !important;
+}
+
+/* Motion: calmer le hero « thème » (plus de bounce / pulse infinis) */
+.banner-thumb .sub-thumb,
+.banner-thumb .sub-thumb:nth-child(1),
+.banner-thumb .sub-thumb:nth-child(2),
+.banner-thumb .sub-thumb:nth-child(3),
+.banner-thumb .sub-thumb:nth-child(4),
+.banner-thumb .sub-thumb:nth-child(5) {
+  animation: none !important;
+  opacity: 0.92 !important;
+  transform: none !important;
+}
+
+.banner-thumb > img {
+  animation: setraco-fade-in 0.8s var(--setraco-ease) both;
+}
+
+.banner-content .title,
+.banner-content .subtitle,
+.banner-content p,
+.banner-content .button-area {
+  animation: setraco-rise 0.7s var(--setraco-ease) both;
+}
+
+.banner-content .subtitle { animation-delay: 0.08s; }
+.banner-content p { animation-delay: 0.14s; }
+.banner-content .button-area { animation-delay: 0.22s; }
+
+@keyframes setraco-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes setraco-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-thumb > img,
+  .banner-content .title,
+  .banner-content .subtitle,
+  .banner-content p,
+  .banner-content .button-area {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Harmonisation surfaces / cartes */
+.widget {
+  background: var(--setraco-bg-muted);
+  border: 1px solid var(--setraco-border);
+}
+
+.section-header .cate {
+  color: var(--setraco-link);
+}
+
+.post-item .post-content {
+  border-color: var(--setraco-border);
+}
+
+.post-item .post-content .blog-header .title a {
+  color: var(--setraco-primary);
+}
+
+.post-item .post-content .meta-post,
+.post-item .post-content p {
+  color: var(--setraco-text-muted);
+}
+
+.custom-button,
+.btn--base,
+.contact-form-group button {
+  transition: background-color 0.25s var(--setraco-ease),
+    border-color 0.25s var(--setraco-ease),
+    color 0.25s var(--setraco-ease),
+    transform 0.25s var(--setraco-ease);
+}
+
+.custom-button:hover,
+.btn--base:hover {
+  transform: translateY(-1px);
 }
 
 /* Copy Animation */
@@ -297,7 +429,7 @@ h6 a {
 
 .activity-empty-state__icon {
   margin-bottom: 1rem;
-  color: #f99f0b;
+  color: var(--setraco-accent);
   font-size: 2.75rem;
 }
 

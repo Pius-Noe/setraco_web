@@ -29,7 +29,7 @@
         <div class="banner-content">
             <h1 class="title">{{__(@$content->data_values->first_heading)}}<span class="d-block text-theme">{{__(@$content->data_values->second_heading)}}</span></h1>
             <h3 class="subtitle">{{__(@$content->data_values->sub_heading)}}</h3>
-            <p>{{ __('Découvrez les activités et réalisations de SETRACO, puis contactez-nous pour toute demande d’information.') }}</p>
+            <p>{{ __(@$content->data_values->description ?: 'Société privée œuvrant dans l’accompagnement des producteurs de semences de qualité au Burundi.') }}</p>
             <div class="button-area">
                 <a href="{{ $primaryButtonUrl }}" class="custom-button cl-light">{{ __($primaryButtonText) }}</a>
                 <a href="{{ route('contact') }}" class="custom-button theme hover-cl-light">{{ __('Nous contacter') }}</a>
