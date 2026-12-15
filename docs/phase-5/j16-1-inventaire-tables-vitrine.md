@@ -62,3 +62,10 @@ Tout le cœur MatrixLab encore modélisé en PHP mais sans table locale : `Depos
 
 - Liste des tables **nécessaires** vs **optionnelles** vs **hors scope** établie (ce document).
 - Gaps connus pour J16.2 : migration `extensions`, table/route `subscribers`.
+
+## Suivi J16.2 (15 déc. 2026)
+
+| Gap | Action |
+|-----|--------|
+| `extensions` | Migration `2026_12_15_100000_create_extensions_table` (+ seed Tawk/GA status 0) |
+| `subscribers` | Migration `2026_12_15_100100_create_subscribers_table` |
