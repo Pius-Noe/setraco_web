@@ -1,0 +1,48 @@
+/* SETRACO brand colors for the admin interface. */
+:root {
+    --bs-primary: #124656;
+    --bs-primary-rgb: 18, 70, 86;
+}
+
+.text--primary,
+.text-primary {
+    color: #124656 !important;
+}
+
+.bg--primary,
+.bg-primary,
+.btn--primary,
+.btn-primary,
+.nav-tabs-primary .nav-item a.active {
+    background-color: #124656 !important;
+    border-color: #124656 !important;
+}
+
+.border--primary,
+.btn-outline--primary {
+    border-color: #124656 !important;
+}
+
+.btn-outline--primary {
+    color: #124656;
+}
+
+.btn--primary:hover,
+.btn-primary:hover,
+.btn-outline--primary:hover {
+    background-color: #063a4a !important;
+    border-color: #063a4a !important;
+    color: #fff;
+}
+
+a,
+a:hover,
+a:focus {
+    color: #124656;
+}
+
+.form-check-input:checked,
+.form-check-primary .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #124656 !important;
+    border-color: #124656 !important;
+}

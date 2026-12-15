@@ -17,6 +17,7 @@
 
     <link rel="stylesheet" href="{{asset('assets/admin/css/vendor/select2.min.css')}}">
     <link rel="stylesheet" href="{{asset('assets/admin/css/app.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/admin/css/setraco-brand.css')}}">
 
 
     @stack('style')
