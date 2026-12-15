@@ -22,9 +22,13 @@ class SiteController extends Controller
             session()->put('reference', $reference);
         }
 
-        $pageTitle = 'Home';
+        $pageTitle = 'Accueil';
         $sections = Page::where('tempname', $this->activeTemplate)->where('slug', '/')->first();
-        return view($this->activeTemplate . 'home', compact('pageTitle', 'sections'));
+        $seoContents = $this->pageSeo(
+            'SETRACO — Seed Trade Company · Burundi',
+            'SETRACO accompagne les producteurs de semences de qualité au Burundi : production, diffusion et partenariats.'
+        );
+        return view($this->activeTemplate . 'home', compact('pageTitle', 'sections', 'seoContents'));
     }
 
     public function pages($slug)
@@ -39,7 +43,11 @@ class SiteController extends Controller
     public function contact()
     {
         $pageTitle = 'Nous Contacter';
-        return view($this->activeTemplate . 'contact', compact('pageTitle'));
+        $seoContents = $this->pageSeo(
+            'Nous contacter | SETRACO',
+            'Contactez SETRACO à Ngozi (Burundi) pour les semences, partenariats et accompagnement des producteurs.'
+        );
+        return view($this->activeTemplate . 'contact', compact('pageTitle', 'seoContents'));
     }
 
 
@@ -75,7 +83,11 @@ class SiteController extends Controller
     {
         $pageTitle = 'Nos Activités';
         $blogs = Frontend::where('data_keys', 'blog.element')->orderBy('id', 'desc')->paginate(getPaginate());
-        return view($this->activeTemplate . 'blog', compact('pageTitle', 'blogs'));
+        $seoContents = $this->pageSeo(
+            'Nos activités | SETRACO',
+            'Découvrez les activités SETRACO : semences de maïs hybride, accompagnement des producteurs et partenariats au Burundi.'
+        );
+        return view($this->activeTemplate . 'blog', compact('pageTitle', 'blogs', 'seoContents'));
     }
 
     public function blogDetails($id, $slug)
@@ -117,9 +129,13 @@ class SiteController extends Controller
 
     public function cookiePolicy()
     {
-        $pageTitle = 'Cookie Policy';
+        $pageTitle = 'Politique relative aux cookies';
         $cookie = Frontend::where('data_keys', 'cookie.data')->first();
-        return view($this->activeTemplate . 'cookie', compact('pageTitle', 'cookie'));
+        $seoContents = $this->pageSeo(
+            'Politique relative aux cookies | SETRACO',
+            'Informations sur l’utilisation des cookies sur le site officiel SETRACO.'
+        );
+        return view($this->activeTemplate . 'cookie', compact('pageTitle', 'cookie', 'seoContents'));
     }
 
     public function placeholderImage($size = null)
@@ -181,5 +197,18 @@ class SiteController extends Controller
         }
         $maintenance = Frontend::where('data_keys', 'maintenance.data')->first();
         return view($this->activeTemplate . 'maintenance', compact('pageTitle', 'maintenance'));
+    }
+
+    /**
+     * Page-level SEO overrides merged with global seo.data in partials/seo.
+     */
+    private function pageSeo(string $socialTitle, string $description, array $extra = []): array
+    {
+        return array_merge([
+            'social_title' => $socialTitle,
+            'description' => $description,
+            'social_description' => $description,
+            'meta_description' => $description,
+        ], $extra);
     }
 }
