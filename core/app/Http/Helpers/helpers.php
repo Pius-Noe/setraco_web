@@ -417,10 +417,33 @@ function dateSorting($arr)
 
 function gs()
 {
-    $general = Cache::get('GeneralSetting');
-    if (!$general) {
-        $general = GeneralSetting::first();
-        Cache::put('GeneralSetting', $general);
+    $fallback = (object) [
+        'site_name' => 'SETRACO',
+        'cur_text' => 'USD',
+        'cur_sym' => '$',
+        'base_color' => '0b3a5b',
+        'active_template' => 'basic',
+        'force_ssl' => 0,
+        'maintenance_mode' => 0,
+        'language' => 1,
+        'registration' => 0,
+    ];
+
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('general_settings')) {
+            return $fallback;
+        }
+
+        $general = Cache::get('GeneralSetting');
+        if (!$general) {
+            $general = GeneralSetting::first();
+            if ($general) {
+                Cache::put('GeneralSetting', $general);
+            }
+        }
+
+        return $general ?: $fallback;
+    } catch (\Throwable $e) {
+        return $fallback;
     }
-    return $general;
 }

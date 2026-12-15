@@ -38,9 +38,21 @@ class AppServiceProvider extends ServiceProvider
         $viewShare['general'] = $general;
         $viewShare['activeTemplate'] = $activeTemplate;
         $viewShare['activeTemplateTrue'] = activeTemplate(true);
-        $viewShare['language'] = Language::all();
         $viewShare['emptyMessage'] = 'Data not found';
-        $viewShare['pages'] = Page::where('tempname',$activeTemplate)->where('is_default', Status::NO)->get();
+
+        // J16.4 : tolérant pendant migrate sur base vide (tables absentes)
+        try {
+            $viewShare['language'] = \Illuminate\Support\Facades\Schema::hasTable('languages')
+                ? Language::all()
+                : collect();
+            $viewShare['pages'] = \Illuminate\Support\Facades\Schema::hasTable('pages')
+                ? Page::where('tempname', $activeTemplate)->where('is_default', Status::NO)->get()
+                : collect();
+        } catch (\Throwable $e) {
+            $viewShare['language'] = collect();
+            $viewShare['pages'] = collect();
+        }
+
         view()->share($viewShare);
 
 
@@ -86,13 +98,20 @@ class AppServiceProvider extends ServiceProvider
         });
 
         view()->composer('partials.seo', function ($view) {
-            $seo = Frontend::where('data_keys', 'seo.data')->first();
+            $seo = null;
+            try {
+                if (\Illuminate\Support\Facades\Schema::hasTable('frontends')) {
+                    $seo = Frontend::where('data_keys', 'seo.data')->first();
+                }
+            } catch (\Throwable $e) {
+                $seo = null;
+            }
             $view->with([
                 'seo' => $seo ? $seo->data_values : $seo,
             ]);
         });
 
-        if ($general->force_ssl) {
+        if (!empty($general->force_ssl)) {
             \URL::forceScheme('https');
         }
 

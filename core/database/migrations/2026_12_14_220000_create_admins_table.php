@@ -2,8 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -30,18 +28,6 @@ return new class extends Migration
                 $table->string('token', 40);
                 $table->timestamp('created_at')->nullable();
             });
-        }
-
-        // Compte local de démo (Phase 3 J9) — mot de passe à changer via admin/password avant toute prod
-        if (Schema::hasTable('admins') && DB::table('admins')->count() === 0) {
-            DB::table('admins')->insert([
-                'name' => 'SETRACO Admin',
-                'email' => 'admin@setraco.local',
-                'username' => 'admin',
-                'password' => Hash::make('admin123'),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
         }
     }
 
