@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $workspaceRoot = Split-Path -Parent $PSScriptRoot
 $port = 8000
@@ -24,7 +24,7 @@ if (-not $phpPath) {
 }
 
 if (-not $phpPath) {
-    Write-Error 'PHP est introuvable. Installe PHP ou définis la variable SETRACO_PHP vers php.exe.'
+    Write-Error 'PHP est introuvable. Installe PHP ou definis la variable SETRACO_PHP vers php.exe.'
     exit 1
 }
 
@@ -37,7 +37,7 @@ $requiredPaths = @(
 
 foreach ($requiredPath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
-        Write-Error "Prérequis local absent : $requiredPath"
+        Write-Error "Prerequis local absent : $requiredPath"
         exit 1
     }
 }
@@ -45,11 +45,11 @@ foreach ($requiredPath in $requiredPaths) {
 try {
     & $phpPath -r 'exit(PHP_VERSION_ID >= 80002 ? 0 : 1);'
     if ($LASTEXITCODE -ne 0) {
-        Write-Error 'SETRACO requiert PHP 8.0.2 ou plus récent.'
+        Write-Error 'SETRACO requiert PHP 8.0.2 ou plus recent.'
         exit 1
     }
 } catch {
-    Write-Error "Impossible d’exécuter PHP ($phpPath) : $($_.Exception.Message)"
+    Write-Error "Impossible d'executer PHP ($phpPath) : $($_.Exception.Message)"
     exit 1
 }
 
@@ -62,7 +62,7 @@ try {
             $probe.EndConnect($connect)
             $portInUse = $true
         } catch {
-            # Aucun service n'écoute sur le port.
+            # Aucun service n'ecoute sur le port.
         }
     }
 } finally {
@@ -70,10 +70,10 @@ try {
 }
 
 if ($portInUse) {
-    Write-Error "Le port $port est déjà utilisé. Arrête le serveur existant ou vérifie http://127.0.0.1:$port/ avant de relancer la tâche."
+    Write-Error "Le port $port est deja utilise. Arrete le serveur existant ou verifie http://127.0.0.1:$port/ avant de relancer la tache."
     exit 1
 }
 
-Write-Host "SETRACO : PHP $phpPath — démarrage sur http://127.0.0.1:$port/"
+Write-Host "SETRACO : PHP $phpPath - demarrage sur http://127.0.0.1:$port/"
 & $phpPath -S "127.0.0.1:$port" -t $workspaceRoot (Join-Path $PSScriptRoot 'router.php')
 exit $LASTEXITCODE
