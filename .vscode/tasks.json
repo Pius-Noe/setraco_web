@@ -4,15 +4,21 @@
         {
             "label": "Démarrer SETRACO",
             "type": "process",
-            "command": "powershell.exe",
+            "command": "/bin/bash",
             "args": [
-                "-NoLogo",
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}\\.vscode\\start-setraco.ps1"
+                "${workspaceFolder}/.vscode/start-setraco.sh"
             ],
+            "windows": {
+                "command": "powershell.exe",
+                "args": [
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "Bypass",
+                    "-File",
+                    "${workspaceFolder}\\.vscode\\start-setraco.ps1"
+                ]
+            },
             "isBackground": true,
             "problemMatcher": {
                 "owner": "setraco-php-server",

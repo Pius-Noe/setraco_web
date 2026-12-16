@@ -29,7 +29,7 @@ Admin local (`APP_ENV=local`) après seed : utilisateur `admin`
 
 Procédure pour un Mac Apple Silicon (arm64). Sur un Mac Intel, installer PHP 8.2 par un autre moyen, puis reprendre à l’étape [Projet](#projet).
 
-La tâche **Démarrer SETRACO** ne démarre pas sur macOS : elle appelle `powershell.exe`.
+Dans Cursor : **Terminal → Run Task → Démarrer SETRACO**. Sur macOS, la tâche lance `.vscode/start-setraco.sh` avec un PHP 8.2 (`SETRACO_PHP`, le `php` du PATH, ou `~/.local/bin/php`). Le PHP 8.5 d’XAMPP n’est pas utilisé.
 
 ### MySQL
 
@@ -103,13 +103,13 @@ php -S 127.0.0.1:8000 -t . .vscode/router.php
 
 Le site répond sur [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Arrêt : Ctrl+C. MySQL doit rester démarré dans XAMPP. Cette commande ne lance ni `migrate` ni `seed`.
 
-## Démarrer le serveur (Windows)
+## Démarrer le serveur
 
 **Option recommandée (VS Code / Cursor)**  
 → détail dans [`.vscode/README.md`](.vscode/README.md)  
 **Terminal → Run Task → Démarrer SETRACO** → [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
-Sur macOS, utiliser la commande de la section [Démarrer](#démarrer).
+Sur macOS la tâche exécute `.vscode/start-setraco.sh`. Sur Windows elle exécute `.vscode/start-setraco.ps1`.
 
 **Option manuelle** (racine du dépôt) :
 

@@ -12,7 +12,7 @@ Dans VS Code / Cursor : **Terminal → Run Task → Démarrer SETRACO**.
 
 | Élément | Détail |
 |---------|--------|
-| PHP | 8.0.2+ — `SETRACO_PHP` → `php.exe`, sinon XAMPP `C:\xampp\php\php.exe`, sinon `PATH` |
+| PHP | 8.0.2 à 8.2. Windows : `SETRACO_PHP`, sinon `C:\xampp\php\php.exe`, sinon `PATH`. macOS : `SETRACO_PHP`, sinon `php` du PATH, `~/.local/bin/php`, Homebrew, puis le PHP XAMPP seulement s’il est en 8.2 |
 | Fichiers | `index.php`, `.vscode/router.php`, `core/vendor/autoload.php`, `core/.env` |
 | MySQL | Démarré **séparément** (ex. XAMPP) — la tâche ne lance pas MySQL |
 
