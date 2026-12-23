@@ -16,6 +16,7 @@ class SetracoSeeder extends Seeder
         }
 
         $this->seedContent();
+        $this->seedAbout();
         $this->seedSeo();
         $this->seedActivities();
         $this->seedLocalAdmin();
@@ -68,6 +69,55 @@ class SetracoSeeder extends Seeder
             'contact_address' => ['Kinshasa, République démocratique du Congo'],
             'address' => ['Kinshasa, République démocratique du Congo'],
         ]);
+    }
+
+    private function seedAbout()
+    {
+        $this->seedFrontend('about.content', [
+            'heading' => 'SETRACO — Seed Trade Company',
+            'sub_heading' => 'Imbuto yo Kwizera · Semences de confiance au Burundi',
+            'motto' => 'Imbuto yo Kwizera',
+            'description' => 'Basée à Ngozi au Burundi, SETRACO (Seed Trade Company) est une société privée engagée dans la production, la sélection et la diffusion de semences agricoles de qualité, dans la continuité de la mission SETRACO / SETRA.',
+            'mission' => 'Nous travaillons aux côtés des producteurs multiplicateurs, des coopératives agricoles et des programmes de développement rural afin de sécuriser l’accès à des semences performantes, adaptées aux terroirs burundais.',
+            'location' => 'Ngozi, Burundi',
+            'button_text' => 'Découvrir nos activités',
+            'button_url' => '/blog',
+            'video_link' => '',
+            'video_background_image' => 'setraco_about_terrain.jpg',
+            'has_image' => '1',
+        ]);
+
+        if (DB::table('frontends')->where('data_keys', 'about.element')->exists()) {
+            return;
+        }
+
+        $pillars = [
+            [
+                'title' => 'Qualité et traçabilité',
+                'description' => 'Sélection rigoureuse des lots, suivi parcellaire et contrôle germinatif pour offrir des semences fiables à chaque saison culturale.',
+                'icon' => '<i class="fas fa-award"></i>',
+            ],
+            [
+                'title' => 'Accompagnement terrain',
+                'description' => 'Appui agronomique de proximité auprès des producteurs multiplicateurs et des organisations paysannes dans les provinces agricoles.',
+                'icon' => '<i class="fas fa-hands-helping"></i>',
+            ],
+            [
+                'title' => 'Partenariats durables',
+                'description' => 'Collaboration étroite avec les institutions, projets agricoles, ONG et réseaux de distribution au service de la sécurité alimentaire.',
+                'icon' => '<i class="fas fa-handshake"></i>',
+            ],
+        ];
+
+        $now = now();
+        foreach ($pillars as $pillar) {
+            DB::table('frontends')->insert([
+                'data_keys' => 'about.element',
+                'data_values' => json_encode($pillar, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
     }
 
     private function seedSeo()

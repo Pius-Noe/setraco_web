@@ -39,6 +39,16 @@ class SiteController extends Controller
         return view($this->activeTemplate . 'pages', compact('pageTitle', 'sections'));
     }
 
+    public function about()
+    {
+        $pageTitle = 'À propos';
+        $seoContents = $this->pageSeo(
+            'À propos | SETRACO',
+            'Découvrez SETRACO (Seed Trade Company) à Ngozi : notre mission d’accompagnement des producteurs et de diffusion de semences de qualité au Burundi.'
+        );
+        return view($this->activeTemplate . 'about', compact('pageTitle', 'seoContents'));
+    }
+
 
     public function contact()
     {

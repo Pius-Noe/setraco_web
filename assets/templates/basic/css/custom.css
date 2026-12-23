@@ -466,3 +466,102 @@ label.required:after{
   color: #DC3545!important;
   margin-left: 2px;    
 }
+
+/* À propos & cartes SETRACO */
+.setraco-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(105, 183, 84, 0.14);
+  border: 1px solid rgba(70, 122, 53, 0.28);
+  color: var(--setraco-green-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.setraco-lead {
+  color: var(--setraco-link);
+  font-weight: 600;
+}
+
+.setraco-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background: var(--setraco-bg-muted);
+  border: 1px solid var(--setraco-border);
+}
+
+.setraco-meta-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--setraco-text);
+  font-size: 0.96rem;
+}
+
+.setraco-meta-strip__item i {
+  color: var(--setraco-green-text);
+}
+
+.setraco-btn-outline {
+  background: transparent !important;
+  border: 1.5px solid var(--setraco-primary) !important;
+  color: var(--setraco-primary) !important;
+}
+
+.setraco-btn-outline:hover {
+  background: var(--setraco-primary) !important;
+  border-color: var(--setraco-primary) !important;
+  color: #ffffff !important;
+}
+
+.setraco-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--setraco-border);
+  box-shadow: 0 18px 40px rgba(11, 58, 91, 0.1);
+}
+
+.setraco-media-frame img {
+  display: block;
+  object-fit: cover;
+  max-height: 440px;
+}
+
+.setraco-card {
+  padding: 1.75rem;
+  border-radius: 10px;
+  background: var(--setraco-bg-muted);
+  border: 1px solid var(--setraco-border);
+  transition: transform 0.25s var(--setraco-ease), box-shadow 0.25s var(--setraco-ease);
+}
+
+.setraco-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 58, 91, 0.08);
+}
+
+.setraco-card__icon {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  background: rgba(11, 58, 91, 0.08);
+  color: var(--setraco-primary);
+  font-size: 1.35rem;
+}
+
+.setraco-card__title {
+  margin-bottom: 0.65rem;
+  font-size: 1.2rem;
+}

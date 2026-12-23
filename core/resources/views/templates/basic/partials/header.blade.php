@@ -11,7 +11,12 @@
                     <a href="{{ route('home') }}">@lang('Accueil')</a>
                 </li>
 
+                <li>
+                    <a href="{{ route('about') }}">@lang('À propos')</a>
+                </li>
+
                 @foreach ($pages as $k => $data)
+                    @continue(in_array($data->slug, ['a-propos', 'semences'], true))
                     <li><a href="{{ route('pages', [$data->slug]) }}">{{ __($data->name) }}</a></li>
                 @endforeach
 

@@ -70,10 +70,19 @@
             },
             "heading": "text",
             "sub_heading": "text",
+            "motto": "text",
             "description": "textarea",
+            "mission": "textarea",
+            "location": "text",
             "button_text" : "text",
             "button_url" : "text",
             "video_link" : "text"
+        },
+        "element": {
+            "title": "text",
+            "description": "textarea",
+            "icon": "icon",
+            "modal": true
         }
     },
     "counter": {
