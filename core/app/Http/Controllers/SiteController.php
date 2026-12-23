@@ -58,6 +58,15 @@ class SiteController extends Controller
             'email' => 'required|email',
             'subject' => 'required|string|max:255',
             'message' => 'required',
+        ], [
+            'required' => 'Le champ :attribute est obligatoire.',
+            'email' => 'L’adresse e-mail n’est pas valide.',
+            'max' => 'Le champ :attribute ne doit pas dépasser :max caractères.',
+        ], [
+            'name' => 'nom',
+            'email' => 'e-mail',
+            'subject' => 'sujet',
+            'message' => 'message',
         ]);
 
         if (!verifyCaptcha()) {

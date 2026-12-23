@@ -8,7 +8,7 @@
                         <div class="post-item post-classic post-details">
                             <div class="post-thumb c-thumb">
                                 <img src="{{ getImage('assets/images/frontend/blog/' . @$blog->data_values->blog_image, '770x570') }}"
-                                    alt="@lang('blog')">
+                                    alt="{{ __(@$blog->data_values->title) }}">
                             </div>
                             <div class="post-content">
                                 <div class="blog-header">
@@ -31,7 +31,7 @@
                                             <span><i class="fas fa-share-alt"></i></span>
                                             <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
                                                 target="_blank"><i class="fab fa-facebook-f"></i></a>
-                                            <a href="https://twitter.com/intent/tweet?text=my share text&amp;url={{ urlencode(url()->current()) }}"
+                                            <a href="https://twitter.com/intent/tweet?text={{ urlencode(@$blog->data_values->title) }}&amp;url={{ urlencode(url()->current()) }}"
                                                 target="_blank"><i class="fab fa-twitter"></i></a>
                                             <a href="http://www.linkedin.com/shareArticle?mini=true&amp;url={{ urlencode(url()->current()) }}"
                                                 target="_blank"><i class="fab fa-linkedin-in"></i></a>
@@ -49,7 +49,7 @@
                     <aside class="b-sidebar">
 
                         <div class="widget widget-post">
-                            <h6 class="title">@lang('recent post')</h6>
+                            <h6 class="title">Autres activités</h6>
                             <ul>
                                 @foreach ($recentBlogs as $recentBlog)
                                     @if ($recentBlog->id !== $blog->id )
@@ -58,7 +58,7 @@
                                                 <a
                                                     href="{{ route('blog.details', [$recentBlog->id, slug($recentBlog->data_values->title)]) }}">
                                                     <img src="{{ getImage('assets/images/frontend/blog/thumb_' . @$recentBlog->data_values->blog_image, '370x275') }}"
-                                                        alt="@lang('blog')">
+                                                        alt="{{ __(@$recentBlog->data_values->title) }}">
                                                 </a>
                                             </div>
                                             <div class="content">
@@ -68,7 +68,7 @@
                                                         {{ __(strlimit($recentBlog->data_values->title, 50)) }}</a>
                                                 </h6>
                                                 <div class="meta">
-                                                    @lang('Post by') - @lang('Admin')
+                                                    {{ showDateTime($recentBlog->created_at, 'd M Y') }}
                                                 </div>
                                             </div>
                                         </li>

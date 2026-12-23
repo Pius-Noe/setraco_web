@@ -8,7 +8,7 @@
             <h1 class="title">{{ $pageTitle }}</h1>
             <ul class="breadcrumb">
                 <li>
-                    <a href="{{ route('home') }}">@lang('Home')</a>
+                    <a href="{{ route('home') }}">Accueil</a>
                 </li>
                 <li>
                     {{ $pageTitle }}

@@ -10,8 +10,8 @@
         <div class="container">
             <div class="footer-wrapper cl-white">
                 <div class="footer-logo">
-                    <a href="">
-                        <img src="{{ getImage(getFilePath('logoIcon') . '/logo.png') }}" alt="images">
+                    <a href="{{ route('home') }}">
+                        <img src="{{ getImage(getFilePath('logoIcon') . '/logo.png') }}" alt="{{ __($general->site_name) }}">
                     </a>
                 </div>
                 <p>{{ __(@$content->data_values->heading) }}</p>
@@ -35,7 +35,7 @@
     </div>
     <div class="footer-bottom">
         <div class="container">
-            <p>&copy; @lang('All Right Reserved By') <a href="{{route('home')}}">{{__($general->site_name)}}</a></p>
+            <p>&copy; {{ date('Y') }} <a href="{{route('home')}}">{{__($general->site_name)}}</a>. Tous droits réservés.</p>
         </div>
     </div>
 </footer>
