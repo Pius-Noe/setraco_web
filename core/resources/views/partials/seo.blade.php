@@ -18,15 +18,18 @@ $seoContents = count($merged) ? (object) $merged : null;
 $seoBag = $seoContents ? get_object_vars($seoContents) : [];
 $keywords = !empty($seoBag['keywords']) ? (array) $seoBag['keywords'] : [];
 $pageMetaTitle = $general->sitename(__($pageTitle ?? ''));
-$ogTitle = $seoBag['social_title'] ?? $pageMetaTitle;
-$ogDescription = $seoBag['social_description']
+$ogTitle = isset($seoBag['social_title']) ? __($seoBag['social_title']) : $pageMetaTitle;
+$rawOgDescription = $seoBag['social_description']
     ?? $seoBag['meta_description']
     ?? $seoBag['description']
     ?? '';
-$metaDescription = $seoBag['meta_description']
+$rawMetaDescription = $seoBag['meta_description']
     ?? $seoBag['description']
-    ?? $ogDescription;
+    ?? $rawOgDescription;
+$ogDescription = __($rawOgDescription);
+$metaDescription = __($rawMetaDescription);
 $seoImage = $seoBag['image'] ?? '';
+$ogLocale = str_starts_with(app()->getLocale(), 'fr') ? 'fr_BI' : 'en_US';
 @endphp
 
 <meta name="title" content="{{ $pageMetaTitle }}">
@@ -49,7 +52,7 @@ $seoImage = $seoBag['image'] ?? '';
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $general->site_name }}">
-    <meta property="og:locale" content="fr_BI">
+    <meta property="og:locale" content="{{ $ogLocale }}">
     <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $ogDescription }}">
     <meta property="og:image" content="{{ $seoImage }}">

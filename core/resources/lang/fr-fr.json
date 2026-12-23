@@ -1,1 +1,15 @@
-[]
+{
+    "Home": "Accueil",
+    "French": "Français",
+    "English": "English",
+    "All Right Reserved By": "Tous droits réservés par",
+    "learn more": "En savoir plus",
+    "Allow": "Accepter",
+    "Cookie Policy": "Politique relative aux cookies",
+    "Maintenance Mode": "Maintenance",
+    "Captcha": "Captcha",
+    "Captcha field is required.": "Le captcha est obligatoire.",
+    "recent post": "Autres activités",
+    "Post by": "Publié par",
+    "Admin": "SETRACO"
+}

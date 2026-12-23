@@ -34,7 +34,7 @@
                                 </div>
                             </div>
                             <div class="entry-content">
-                                <p>{{ strlimit(strip_tags(@$element->data_values->description_nic), 100) }}</p>
+                                <p>{{ strlimit(__(strip_tags(@$element->data_values->description_nic)), 100) }}</p>
                             </div>
                         </div>
                     </div>

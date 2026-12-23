@@ -35,7 +35,7 @@
     </div>
     <div class="footer-bottom">
         <div class="container">
-            <p>&copy; {{ date('Y') }} <a href="{{route('home')}}">{{__($general->site_name)}}</a>. Tous droits réservés.</p>
+            <p>&copy; {{ date('Y') }} <a href="{{route('home')}}">{{__($general->site_name)}}</a>. {{ __('Tous droits réservés.') }}</p>
         </div>
     </div>
 </footer>

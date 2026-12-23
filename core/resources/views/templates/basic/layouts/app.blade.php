@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ app()->getLocale() }}" itemscope itemtype="http://schema.org/WebPage">
+<html lang="{{ str_starts_with(app()->getLocale(), 'fr') ? 'fr' : 'en' }}" itemscope itemtype="http://schema.org/WebPage">
 
 <head>
     <!-- Required meta tags -->
@@ -55,9 +55,9 @@
                 <i class="las la-cookie-bite"></i>
             </div>
             <p class="mt-4 cookies-card__content">{{ $cookie->data_values->short_desc }} <a
-                    href="{{ route('cookie.policy') }}" target="_blank">En savoir plus</a></p>
+                    href="{{ route('cookie.policy') }}" target="_blank">{{ __('En savoir plus') }}</a></p>
             <div class="cookies-card__btn mt-4">
-                <button class="btn cmn-btn w-100 policy btn--base btn-lg">Accepter</button>
+                <button class="btn cmn-btn w-100 policy btn--base btn-lg">{{ __('Accepter') }}</button>
             </div>
         </div>
         <!-- cookies dark version end -->

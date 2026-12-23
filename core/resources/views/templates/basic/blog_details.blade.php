@@ -25,7 +25,7 @@
                                     </div>
                                 </div>
                                 <div class="entry-content">
-                                    @php echo $blog->data_values->description_nic @endphp
+                                    @php echo __(trim((string) $blog->data_values->description_nic)) @endphp
                                     <div class="tag-options">
                                         <div class="share">
                                             <span><i class="fas fa-share-alt"></i></span>
@@ -49,7 +49,7 @@
                     <aside class="b-sidebar">
 
                         <div class="widget widget-post">
-                            <h6 class="title">Autres activités</h6>
+                            <h6 class="title">{{ __('Autres activités') }}</h6>
                             <ul>
                                 @foreach ($recentBlogs as $recentBlog)
                                     @if ($recentBlog->id !== $blog->id )

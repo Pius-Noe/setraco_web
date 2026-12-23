@@ -24,7 +24,7 @@
             $('.verify-gcaptcha').on('submit',function(){
                 var response = grecaptcha.getResponse();
                 if (response.length == 0) {
-                    document.getElementById('g-recaptcha-error').innerHTML = '<span class="text--danger">Le captcha est obligatoire.</span>';
+                    document.getElementById('g-recaptcha-error').innerHTML = '<span class="text--danger">{{ __('Le captcha est obligatoire.') }}</span>';
                     return false;
                 }
                 return true;

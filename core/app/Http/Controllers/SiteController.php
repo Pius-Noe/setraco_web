@@ -59,18 +59,18 @@ class SiteController extends Controller
             'subject' => 'required|string|max:255',
             'message' => 'required',
         ], [
-            'required' => 'Le champ :attribute est obligatoire.',
-            'email' => 'L’adresse e-mail n’est pas valide.',
-            'max' => 'Le champ :attribute ne doit pas dépasser :max caractères.',
+            'required' => __('Le champ :attribute est obligatoire.'),
+            'email' => __('L’adresse e-mail n’est pas valide.'),
+            'max' => __('Le champ :attribute ne doit pas dépasser :max caractères.'),
         ], [
-            'name' => 'nom',
-            'email' => 'e-mail',
-            'subject' => 'sujet',
-            'message' => 'message',
+            'name' => __('nom'),
+            'email' => __('e-mail'),
+            'subject' => __('sujet'),
+            'message' => __('message'),
         ]);
 
         if (!verifyCaptcha()) {
-            $notify[] = ['error', 'Captcha invalide.'];
+            $notify[] = ['error', __('Captcha invalide.')];
             return back()->withNotify($notify);
         }
 
@@ -83,7 +83,7 @@ class SiteController extends Controller
             'message' => $request->message,
         ]);
 
-        $notify[] = ['success', 'Votre message a bien été envoyé. Nous vous répondrons rapidement.'];
+        $notify[] = ['success', __('Votre message a bien été envoyé. Nous vous répondrons rapidement.')];
 
         return back()->withNotify($notify);
     }
@@ -104,12 +104,13 @@ class SiteController extends Controller
 
         $blog = Frontend::where('id', $id)->where('data_keys', 'blog.element')->firstOrFail();
         $recentBlogs = Frontend::where('data_keys', 'blog.element')->where('id', '!=', $blog->id)->orderBy('id', 'desc')->limit(5)->get();
-        $pageTitle = strLimit($blog->data_values->title,30);
+        $pageTitle = strLimit(__($blog->data_values->title), 45);
+        $plainDescription = __(strip_tags((string) $blog->data_values->description_nic));
 
         $seoContents['keywords']           = $blog->meta_keywords ?? [];
-        $seoContents['social_title']       = $blog->data_values->title;
-        $seoContents['description']        = strLimit(strip_tags($blog->data_values->description_nic), 150);
-        $seoContents['social_description'] = strLimit(strip_tags($blog->data_values->description_nic), 150);
+        $seoContents['social_title']       = __($blog->data_values->title);
+        $seoContents['description']        = strLimit($plainDescription, 150);
+        $seoContents['social_description'] = strLimit($plainDescription, 150);
         $seoContents['image']              = getImage('assets/images/frontend/blog/' . @$blog->data_values->blog_image, '770x570');
         $seoContents['image_size']         = '770x570';
         return view($this->activeTemplate . 'blog_details', compact('blog', 'pageTitle', 'recentBlogs', 'seoContents'));

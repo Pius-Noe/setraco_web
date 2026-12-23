@@ -13,7 +13,7 @@
             <div class="section-header">
                 <p class="subtitle">SETRACO</p>
                 <h2 class="title">{{ __(data_get($content, 'data_values.title') ?: 'Nous Contacter') }}</h2>
-                <p>Une question ou une demande d’information ? Écrivez-nous à l’aide du formulaire.</p>
+                <p>{{ __('Une question ou une demande d’information ? Écrivez-nous à l’aide du formulaire.') }}</p>
             </div>
             <div class="row g-4 justify-content-center mb-5">
                 <div class="col-xl-4 col-md-6">
@@ -22,13 +22,13 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">Téléphone</h5>
+                            <h5 class="contact__title">{{ __('Téléphone') }}</h5>
                             <ul class="contact__info">
                                 <li>
                                     @if ($phoneHref !== '')
                                         <a href="tel:{{ $phoneHref }}">{{ $phone }}</a>
                                     @else
-                                        <span class="contact__pending">Téléphone à confirmer</span>
+                                        <span class="contact__pending">{{ __('Téléphone à confirmer') }}</span>
                                     @endif
                                 </li>
                             </ul>
@@ -41,13 +41,13 @@
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">E-mail</h5>
+                            <h5 class="contact__title">{{ __('E-mail') }}</h5>
                             <ul class="contact__info">
                                 <li>
                                     @if ($emailIsUsable)
                                         <a href="mailto:{{ $email }}">{{ $email }}</a>
                                     @else
-                                        <span class="contact__pending">Adresse e-mail à confirmer</span>
+                                        <span class="contact__pending">{{ __('Adresse e-mail à confirmer') }}</span>
                                     @endif
                                 </li>
                             </ul>
@@ -60,13 +60,13 @@
                             <i class="fas fa-map-marker"></i>
                         </div>
                         <div class="contact__body">
-                            <h5 class="contact__title">Adresse</h5>
+                            <h5 class="contact__title">{{ __('Adresse') }}</h5>
                             <ul class="contact__info">
                                 <li>
                                     @if ($address !== '')
-                                        <span>{{ $address }}</span>
+                                        <span>{{ __($address) }}</span>
                                     @else
-                                        <span class="contact__pending">Adresse à confirmer</span>
+                                        <span class="contact__pending">{{ __('Adresse à confirmer') }}</span>
                                     @endif
                                 </li>
                             </ul>
@@ -75,21 +75,21 @@
                 </div>
             </div>
             <div class="contact-wrapper">
-                <h3 class="title text-center cl-white mb-20 mb-lg-4">Envoyez-nous un message</h3>
+                <h3 class="title text-center cl-white mb-20 mb-lg-4">{{ __('Envoyez-nous un message') }}</h3>
                 <form class="contact-form row mb--25 verify-gcaptcha" action="{{ route('contact') }}" method="POST">
                     @csrf
                     <div class="col-md-6">
                         <div class="contact-form-group">
-                            <label for="name">Nom</label>
-                            <input type="text" placeholder="Votre nom" id="name"
+                            <label for="name">{{ __('Nom') }}</label>
+                            <input type="text" placeholder="{{ __('Votre nom') }}" id="name"
                                 value="@if (auth()->user()){{ auth()->user()->fullname }}@else{{ old('name') }}@endif"
                                 @if (auth()->user()) readonly @endif required name="name">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="contact-form-group">
-                            <label for="email">E-mail</label>
-                            <input type="email" placeholder="Votre adresse e-mail" id="email"
+                            <label for="email">{{ __('E-mail') }}</label>
+                            <input type="email" placeholder="{{ __('Votre adresse e-mail') }}" id="email"
                                 value="@if (auth()->user()) {{ auth()->user()->email }} @else {{ old('email') }} @endif"
                                 @if (auth()->user()) readonly @endif required name="email">
                         </div>
@@ -97,15 +97,15 @@
 
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <label for="subject">Sujet</label>
-                            <input type="text" placeholder="Objet de votre demande" id="subject"
+                            <label for="subject">{{ __('Sujet') }}</label>
+                            <input type="text" placeholder="{{ __('Objet de votre demande') }}" id="subject"
                                 value="{{ old('subject') }}" required name="subject">
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <label for="message">Message</label>
-                            <textarea name="message" id="message" placeholder="Écrivez votre message" required="">{{ old('message') }}</textarea>
+                            <label for="message">{{ __('Message') }}</label>
+                            <textarea name="message" id="message" placeholder="{{ __('Écrivez votre message') }}" required="">{{ old('message') }}</textarea>
                         </div>
                     </div>
 
@@ -115,7 +115,7 @@
 
                     <div class="col-md-12">
                         <div class="contact-form-group">
-                            <button type="submit" class="w-100">Envoyer le message</button>
+                            <button type="submit" class="w-100">{{ __('Envoyer le message') }}</button>
                         </div>
                     </div>
                 </form>

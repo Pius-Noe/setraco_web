@@ -5,13 +5,13 @@
     data-background="{{ getImage('assets/images/frontend/breadcrumb/' . @$content->data_values->background_image, '1000x667') }}">
     <div class="container">
         <div class="hero-content">
-            <h1 class="title">{{ $pageTitle }}</h1>
+            <h1 class="title">{{ __($pageTitle) }}</h1>
             <ul class="breadcrumb">
                 <li>
-                    <a href="{{ route('home') }}">Accueil</a>
+                    <a href="{{ route('home') }}">{{ __('Accueil') }}</a>
                 </li>
                 <li>
-                    {{ $pageTitle }}
+                    {{ __($pageTitle) }}
                 </li>
             </ul>
         </div>

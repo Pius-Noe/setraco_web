@@ -4,8 +4,8 @@
     <div class="container">
         <div class="section-header">
             <p class="subtitle">SETRACO</p>
-            <h2 class="title">Nos Activités</h2>
-            <p>Découvrez les projets, les actualités et les réalisations de SETRACO.</p>
+            <h2 class="title">{{ __('Nos Activités') }}</h2>
+            <p>{{ __('Découvrez les projets, les actualités et les réalisations de SETRACO.') }}</p>
         </div>
 
         @if ($blogs->count())
@@ -28,7 +28,7 @@
                                     <span class="date"><i class="flaticon-calendar" aria-hidden="true"></i> {{ showDateTime($element->created_at, 'd M Y') }}</span>
                                 </div>
                                 <div class="entry-content">
-                                    <p>{{ strlimit(strip_tags(@$element->data_values->description_nic), 160) }}</p>
+                                    <p>{{ strlimit(__(strip_tags(@$element->data_values->description_nic)), 160) }}</p>
                                 </div>
                             </div>
                         </article>
@@ -39,9 +39,9 @@
         @else
             <div class="activity-empty-state text-center">
                 <div class="activity-empty-state__icon" aria-hidden="true"><i class="fas fa-folder-open"></i></div>
-                <h3>Aucune activité publiée pour le moment</h3>
-                <p>Les informations sur nos projets seront présentées ici prochainement.</p>
-                <a href="{{ route('contact') }}" class="custom-button theme hover-cl-light">Nous contacter</a>
+                <h3>{{ __('Aucune activité publiée pour le moment') }}</h3>
+                <p>{{ __('Les informations sur nos projets seront présentées ici prochainement.') }}</p>
+                <a href="{{ route('contact') }}" class="custom-button theme hover-cl-light">{{ __('Nous contacter') }}</a>
             </div>
         @endif
     </div>
